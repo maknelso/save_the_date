@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="blush">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suzy &amp; Nelson — Save the Date</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@400;700&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bloom" viewBox="0 0 100 100"><ellipse cx="50" cy="27" rx="13" ry="23"/><ellipse cx="50" cy="27" rx="13" ry="23" transform="rotate(72 50 50)"/><ellipse cx="50" cy="27" rx="13" ry="23" transform="rotate(144 50 50)"/><ellipse cx="50" cy="27" rx="13" ry="23" transform="rotate(216 50 50)"/><ellipse cx="50" cy="27" rx="13" ry="23" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="11" fill="#F2D27A"/></symbol>
+<symbol id="straw" viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="none" style="stroke:var(--s1,#E23B8E)" stroke-width="22" stroke-dasharray="7.5 4.5"/><circle cx="50" cy="50" r="29" fill="none" style="stroke:var(--s2,#F27BB3)" stroke-width="16" stroke-dasharray="6 4" transform="rotate(9 50 50)"/><circle cx="50" cy="50" r="20" fill="none" style="stroke:var(--s3,#C5206F)" stroke-width="12" stroke-dasharray="4.5 3.3" transform="rotate(4 50 50)"/><circle cx="50" cy="50" r="11" fill="#7A1744"/><circle cx="50" cy="50" r="5.5" fill="#F0A8C8" opacity=".6"/></symbol>
+<symbol id="sprig" viewBox="0 0 140 140"><path d="M70 138C66 112 70 92 72 64" stroke="#5E7F57" stroke-width="3" fill="none"/><ellipse cx="52" cy="118" rx="7" ry="16" transform="rotate(-50 52 118)" fill="#6F9A68"/><ellipse cx="90" cy="114" rx="7" ry="16" transform="rotate(50 90 114)" fill="#6F9A68"/><g fill="#D6A3DA"><circle cx="30" cy="62" r="7"/><circle cx="42" cy="44" r="7"/><circle cx="58" cy="30" r="7"/><circle cx="78" cy="26" r="7"/><circle cx="98" cy="34" r="7"/><circle cx="112" cy="50" r="7"/><circle cx="22" cy="84" r="6"/><circle cx="120" cy="72" r="6"/></g><g fill="#F2D16B"><circle cx="30" cy="62" r="2"/><circle cx="42" cy="44" r="2"/><circle cx="58" cy="30" r="2"/><circle cx="78" cy="26" r="2"/><circle cx="98" cy="34" r="2"/><circle cx="112" cy="50" r="2"/></g><path d="M14 96C6 74 16 56 30 60C42 66 38 88 28 100Z" fill="#EE8B5C"/><path d="M18 90C16 78 20 68 26 64M24 96C24 84 28 74 32 70" stroke="#D96B3B" stroke-width="2" fill="none"/><g fill="#F7CAD6" stroke="#E8A3B8" stroke-width="1"><ellipse cx="114" cy="96" rx="13" ry="10"/><ellipse cx="112" cy="78" rx="12" ry="9"/><ellipse cx="108" cy="62" rx="9" ry="7"/></g><ellipse cx="104" cy="50" rx="5" ry="7" fill="#8DB57F"/><use href="#straw" x="22" y="60" width="66" height="66"/><use href="#straw" x="68" y="16" width="48" height="48" style="--s1:#F58FBF;--s2:#FBBAD5;--s3:#E55F9E"/></symbol>
+<symbol id="sprigold" viewBox="0 0 120 140"><path d="M60 138C58 100 62 70 60 38" stroke="#6F8F69" stroke-width="3" fill="none"/><ellipse cx="44" cy="96" rx="9" ry="18" transform="rotate(-40 44 96)" fill="#7A9A74"/><ellipse cx="78" cy="84" rx="9" ry="18" transform="rotate(40 78 84)" fill="#7A9A74"/><g fill="#E39B92"><use href="#bloom" x="35" y="6" width="50" height="50"/><use href="#bloom" x="6" y="46" width="38" height="38"/><use href="#bloom" x="76" y="40" width="38" height="38"/></g></symbol>
+</defs></svg>
+<main>
+<section id="gate">
+<h1>Suzy &amp; Nelson’s Wedding</h1>
+<p>Please enter the password from your invitation.</p>
+<form id="gf" class="row" autocomplete="off">
+<label for="pw" style="position:absolute;left:-9999px">Password</label>
+<input id="pw" type="password" placeholder="Password" autocomplete="off">
+<button class="btn" type="submit">Enter</button>
+</form>
+<div class="err" id="err" role="alert"></div>
+</section>
+<section id="stage" hidden>
+<div class="env" id="env">
+<div class="back"></div>
+<div class="card">
+<div class="inside">
+<h2>RSVP</h2>
+<hr>
+<form id="rf" novalidate>
+<div><label for="fn">First name</label><input id="fn" type="text" placeholder="Type first name" autocomplete="given-name"></div>
+<div><label for="ln">Last name</label><input id="ln" type="text" placeholder="Type last name" autocomplete="family-name"></div>
+<div class="msg" id="msg" role="alert"></div>
+<div class="opts"><button class="rb yes" id="yes" type="button">Joyfully accept</button><button class="rb no" id="no" type="button">Regretfully decline</button></div>
+</form>
+<div id="thanks" hidden></div>
+</div>
+<div class="door l">
+<div class="face f"><div class="cov"><svg class="fl" aria-hidden="true"><use href="#sprig"/></svg><div class="kick">Save the Date</div><div class="names">Suzy<i>&amp;</i>Nelson</div><div class="ln"></div><p>Saturday</p><p>September 11, 2027</p><p>Burnaby, BC</p></div></div>
+<div class="face b"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><span>Photo of Suzy &amp; Nelson</span></div><p>Suzy &amp; Nelson</p></div>
+</div>
+<div class="door r">
+<div class="face f"><div class="cov"><svg class="fl" aria-hidden="true"><use href="#sprig"/></svg><div class="kick">Save the Date</div><div class="names">Suzy<i>&amp;</i>Nelson</div><div class="ln"></div><p>Saturday</p><p>September 11, 2027</p><p>Burnaby, BC</p></div></div>
+<div class="face b"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l4 3.5h6L19 3v10a7 7 0 0 1-14 0z"/></svg><span>Photo of Cookie</span></div><p>Cookie</p></div>
+</div>
+</div>
+<div class="front"></div>
+<div class="flap"></div>
+<div class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/></svg></div>
+</div>
+</section>
+</main>
+<div class="bar">
+<button id="replay" hidden>Replay</button>
+<span>Demo password: <b>88888888</b></span>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
