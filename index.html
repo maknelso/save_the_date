@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suzy &amp; Nelson — Save the Date</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main>
+  <!-- STEP 1: PASSWORD GATE -->
+  <section id="gate">
+    <h1>S&amp;N</h1>
+    <p>Please enter password:</p>
+    
+    <form id="gf" class="row" autocomplete="off">
+      <label for="pw" class="sr-only">Password</label>
+      <input id="pw" type="text" placeholder="password" autocomplete="off" autocapitalize="none" spellcheck="false" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" autofocus>
+      <button class="btn" type="submit">Enter</button>
+    </form>
+    
+    <div class="err" id="err" role="alert"></div>
+    <div class="demo-hint">
+      Demo password: <b>88888888</b>
+    </div>
+  </section>
+
+  <!-- STEP 2: SEALED ENVELOPE (DOES NOT OPEN UNTIL CLICKED) -->
+  <section id="sealed" hidden>
+    <div class="sealed-card">
+      <div class="sealed-eyebrow" id="invitation-intro" aria-label="You are warmly invited to"></div>
+      <h2 class="sealed-names" id="invitation-names" aria-label="Suzy and Nelson's Wedding"></h2>
+
+      <div class="envelope-preview floating-envelope" id="envelope-preview" title="Click to open">
+        <div class="env-mini">
+          <!-- Deep red envelope flap -->
+          <svg class="env-mini-lace" viewBox="0 0 320 192" preserveAspectRatio="none">
+            <path d="M 0,0 L 160,110 L 160,94 L 18,0 Z" fill="#8E1E37" stroke="#6D1328" stroke-width="1" />
+            <path d="M 0,0 L 160,110" stroke="#C87383" stroke-width="1.2" fill="none" />
+            <path d="M 320,0 L 160,110 L 160,94 L 302,0 Z" fill="#8E1E37" stroke="#6D1328" stroke-width="1" />
+            <path d="M 320,0 L 160,110" stroke="#C87383" stroke-width="1.2" fill="none" />
+          </svg>
+
+          <div class="env-mini-seal" aria-label="Gold wax seal">S&amp;N</div>
+
+          <!-- Pocket Seam -->
+          <div class="env-mini-pocket"></div>
+        </div>
+      </div>
+
+      <div class="sealed-action">
+        <button class="btn" id="open-sealed-btn" type="button">CLICK ENVELOPE</button>
+      </div>
+      <footer class="sealed-footer">Saturday, September 11, 2027 in Burnaby, BC</footer>
+    </div>
+  </section>
+
+  <!-- STEP 3: STORY & PHOTOS PAGE (SUZY & NELSON + CAT COOKIE + SHAKING RSVP ENVELOPE) -->
+  <section id="story" hidden>
+    <div class="story-card">
+      <div class="card-eyebrow">Save the Date</div>
+      <h2 class="story-names">Suzy &amp; Nelson</h2>
+      <p class="story-date-loc">Saturday, September 11, 2027 • Burnaby, BC</p>
+
+      <!-- Photos Gallery (Placeholders ready for photos) -->
+      <div class="photos-grid">
+        <!-- Suzy & Nelson Photo Card -->
+        <div class="photo-card">
+          <div class="portrait-arch">
+            <svg viewBox="0 0 24 24" class="portrait-icon" fill="currentColor">
+              <circle cx="12" cy="9" r="4"/>
+              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>
+            </svg>
+            <span class="portrait-label">Photo of</span>
+            <span class="portrait-sub">Suzy &amp; Nelson</span>
+          </div>
+          <p class="photo-caption">Suzy &amp; Nelson</p>
+        </div>
+
+        <!-- Cookie the Cat Photo Card -->
+        <div class="photo-card">
+          <div class="portrait-arch">
+            <svg viewBox="0 0 24 24" class="portrait-icon" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5.5 3L8.5 7h7l3-4v10a7 7 0 0 1-13 0V3z" />
+              <circle cx="9" cy="10" r="1.2" fill="currentColor" />
+              <circle cx="15" cy="10" r="1.2" fill="currentColor" />
+              <path d="M12 12.5l-1 1h2l-1-1z" fill="currentColor" />
+            </svg>
+            <span class="portrait-label">Photo of</span>
+            <span class="portrait-sub">Cookie</span>
+          </div>
+          <p class="photo-caption">Cookie</p>
+        </div>
+      </div>
+
+      <!-- Shaking RSVP Envelope at the bottom -->
+      <div class="rsvp-callout">
+        <p class="rsvp-prompt">Please click the envelope below to make your decision:</p>
+        
+        <div class="shaking-envelope" id="shaking-rsvp-btn" role="button" tabindex="0" title="Click here to RSVP">
+          <div class="mini-envelope-icon">
+            <div class="mini-env-flap"></div>
+            <div class="mini-env-seal"></div>
+          </div>
+          <div class="rsvp-text">
+            <div class="rsvp-heading">RSVP Envelope</div>
+            <div class="rsvp-sub">Click to Open &amp; Respond &rarr;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: SAVE THE DATE 3D ENVELOPE (WITH TOP RIGHT X BUTTON) -->
+  <section id="stage" hidden class="stage-section">
+    <!-- Top-Right Close Button (X) to Return to Photos -->
+    <button class="close-btn" id="close-stage-btn" title="Close and return to photos" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Top-Left Replay Button -->
+    <button class="back-btn" id="stage-replay-btn" aria-label="Replay the envelope animation">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+        <polyline points="3 4 3 10 9 10"></polyline>
+      </svg>
+      <span>Replay</span>
+    </button>
+
+    <div class="envelope-container">
+      <div class="env" id="env">
+        <!-- Envelope Back Body -->
+        <div class="back"></div>
+
+        <!-- Inside Gatefold Card -->
+        <div class="card" id="card">
+          
+          <!-- Inside Center Panel (RSVP) -->
+          <div class="inside">
+            <div class="card-eyebrow">Save the Date</div>
+            <h2>Suzy &amp; Nelson's Wedding</h2>
+            
+            <!-- WEDDING DATE & LOCATION: EXACTLY "Burnaby, BC" (NOT ALL CAPS) -->
+            <div class="event-pill">
+              <span class="event-date">Saturday, September 11, 2027</span>
+              <span class="event-loc">Burnaby, BC</span>
+            </div>
+
+            <div class="card-divider"></div>
+            
+            <div class="rsvp-title">RSVP</div>
+
+            <!-- Form: placeholders "firstname" and "lastname" -->
+            <form id="rf" novalidate>
+              <div class="field">
+                <label for="fn">First Name</label>
+                <input id="fn" type="text" placeholder="firstname" autocomplete="given-name" autocapitalize="words">
+              </div>
+              <div class="field">
+                <label for="ln">Last Name</label>
+                <input id="ln" type="text" placeholder="lastname" autocomplete="family-name" autocapitalize="words">
+              </div>
+              <div class="msg" id="msg" role="alert"></div>
+              
+              <div class="opts">
+                <button class="rb yes" id="yes" type="button">Joyfully accept</button>
+                <button class="rb no" id="no" type="button">Regretfully decline</button>
+              </div>
+            </form>
+
+            <div id="thanks" hidden>
+              <h3 id="thanks-head">Thank You</h3>
+              <p id="thanks-text"></p>
+            </div>
+          </div>
+
+          <!-- Left Door Panel -->
+          <div class="door l">
+            <div class="face f">
+              <div class="cov">
+                <div class="kick">Save the Date</div>
+                <div class="names">Suzy &amp; Nelson's Wedding</div>
+              </div>
+            </div>
+            <!-- Suzy & Nelson interior portrait -->
+            <div class="face b">
+              <div class="ph couple-portrait" role="button" tabindex="0" aria-label="View three photos of Suzy and Nelson">
+                <div class="couple-photo-stack" aria-hidden="true">
+                  <img src="images/suzy_w_ring.JPG" alt="">
+                  <img src="images/stare_on_stairs.JPG" alt="">
+                  <img src="images/heart_photo.JPG" alt="">
+                </div>
+                <span class="photo-count">View all 3</span>
+              </div>
+              <p class="portrait-name">Click for Suzy &amp; Nelson's engagement photos</p>
+            </div>
+          </div>
+
+          <!-- Right Door Panel -->
+          <div class="door r">
+            <div class="face f">
+              <div class="cov">
+                <div class="kick">Save the Date</div>
+                <div class="names">Suzy &amp; Nelson's Wedding</div>
+              </div>
+            </div>
+            <!-- Cookie the Cat interior portrait -->
+            <div class="face b">
+              <div class="ph cookie-portrait" role="button" tabindex="0" aria-label="Enlarge Cookie's photo">
+                <img src="images/cookie_with_caption.jpeg" alt="Cookie inviting guests to Suzy and Nelson's wedding">
+              </div>
+              <p class="portrait-name">Click to see what Cookie is saying</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Front Pocket -->
+        <div class="front"></div>
+
+        <!-- Top Flap with Crocheted Lace Trim and Pink Ribbon Bow -->
+        <div class="flap">
+          <svg class="flap-lace" viewBox="0 0 380 148" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCD5E2" />
+                <stop offset="50%" stop-color="#F5B8CB" />
+                <stop offset="100%" stop-color="#E599B0" />
+              </linearGradient>
+              <pattern id="crochetLace" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="8" cy="8" r="3.5" fill="none" stroke="#E6D8C8" stroke-width="1.2" />
+                <circle cx="8" cy="8" r="1.5" fill="#FAF6EF" />
+                <circle cx="0" cy="0" r="2.5" fill="none" stroke="#E6D8C8" stroke-width="0.8" />
+                <circle cx="16" cy="16" r="2.5" fill="none" stroke="#E6D8C8" stroke-width="0.8" />
+              </pattern>
+            </defs>
+            <!-- Left diagonal lace trim -->
+            <path d="M 0,0 L 190,148 L 190,126 L 24,0 Z" fill="#FAF6EF" stroke="#E6D8C8" stroke-width="1" />
+            <path d="M 0,0 L 190,148 L 190,126 L 24,0 Z" fill="url(#crochetLace)" opacity="0.9" />
+            <path d="M 0,0 L 190,148" stroke="#D8C4B0" stroke-width="2.5" stroke-dasharray="4 3" fill="none" />
+            <!-- Right diagonal lace trim -->
+            <path d="M 380,0 L 190,148 L 190,126 L 356,0 Z" fill="#FAF6EF" stroke="#E6D8C8" stroke-width="1" />
+            <path d="M 380,0 L 190,148 L 190,126 L 356,0 Z" fill="url(#crochetLace)" opacity="0.9" />
+            <path d="M 380,0 L 190,148" stroke="#D8C4B0" stroke-width="2.5" stroke-dasharray="4 3" fill="none" />
+          </svg>
+
+          <!-- Pink Satin Ribbon Bow at V Tip -->
+          <div class="ribbon-bow" title="Click to open envelope">
+            <svg width="48" height="38" viewBox="0 0 60 48">
+              <path d="M 28,24 Q 22,38 14,46 Q 19,45 28,30 Z" fill="#F5B8CB" stroke="#E599B0" stroke-width="0.6" />
+              <path d="M 32,24 Q 38,38 46,46 Q 41,45 32,30 Z" fill="#F5B8CB" stroke="#E599B0" stroke-width="0.6" />
+              <path d="M 30,20 C 14,6 4,24 24,24 C 28,24 30,22 30,20 Z" fill="url(#bowGradient)" stroke="#E599B0" stroke-width="0.8" />
+              <path d="M 30,20 C 46,6 56,24 36,24 C 32,24 30,22 30,20 Z" fill="url(#bowGradient)" stroke="#E599B0" stroke-width="0.8" />
+              <ellipse cx="30" cy="21" rx="5" ry="6" fill="#F0A6BD" stroke="#DE87A2" stroke-width="0.8" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PHOTO LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div id="lightbox-body"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
