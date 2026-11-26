@@ -36,13 +36,8 @@
 
       <div class="envelope-preview floating-envelope" id="envelope-preview" title="Click to open">
         <div class="env-mini">
-          <!-- Deep red envelope flap -->
-          <svg class="env-mini-lace" viewBox="0 0 320 192" preserveAspectRatio="none">
-            <path d="M 0,0 L 160,110 L 160,94 L 18,0 Z" fill="#8E1E37" stroke="#6D1328" stroke-width="1" />
-            <path d="M 0,0 L 160,110" stroke="#C87383" stroke-width="1.2" fill="none" />
-            <path d="M 320,0 L 160,110 L 160,94 L 302,0 Z" fill="#8E1E37" stroke="#6D1328" stroke-width="1" />
-            <path d="M 320,0 L 160,110" stroke="#C87383" stroke-width="1.2" fill="none" />
-          </svg>
+          <!-- Embossed floral flap -->
+          <img class="env-mini-lace" src="images/lace-flap.png" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;right:auto;bottom:auto;width:100%;height:56%;object-fit:fill;z-index:3;pointer-events:none;">
 
           <div class="env-mini-seal" aria-label="Gold wax seal">S&amp;N</div>
 
@@ -224,42 +219,9 @@
         <!-- Front Pocket -->
         <div class="front"></div>
 
-        <!-- Top Flap with Crocheted Lace Trim and Pink Ribbon Bow -->
+        <!-- Top Flap with embossed floral trim -->
         <div class="flap">
-          <svg class="flap-lace" viewBox="0 0 380 148" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="bowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FCD5E2" />
-                <stop offset="50%" stop-color="#F5B8CB" />
-                <stop offset="100%" stop-color="#E599B0" />
-              </linearGradient>
-              <pattern id="crochetLace" width="16" height="16" patternUnits="userSpaceOnUse">
-                <circle cx="8" cy="8" r="3.5" fill="none" stroke="#E6D8C8" stroke-width="1.2" />
-                <circle cx="8" cy="8" r="1.5" fill="#FAF6EF" />
-                <circle cx="0" cy="0" r="2.5" fill="none" stroke="#E6D8C8" stroke-width="0.8" />
-                <circle cx="16" cy="16" r="2.5" fill="none" stroke="#E6D8C8" stroke-width="0.8" />
-              </pattern>
-            </defs>
-            <!-- Left diagonal lace trim -->
-            <path d="M 0,0 L 190,148 L 190,126 L 24,0 Z" fill="#FAF6EF" stroke="#E6D8C8" stroke-width="1" />
-            <path d="M 0,0 L 190,148 L 190,126 L 24,0 Z" fill="url(#crochetLace)" opacity="0.9" />
-            <path d="M 0,0 L 190,148" stroke="#D8C4B0" stroke-width="2.5" stroke-dasharray="4 3" fill="none" />
-            <!-- Right diagonal lace trim -->
-            <path d="M 380,0 L 190,148 L 190,126 L 356,0 Z" fill="#FAF6EF" stroke="#E6D8C8" stroke-width="1" />
-            <path d="M 380,0 L 190,148 L 190,126 L 356,0 Z" fill="url(#crochetLace)" opacity="0.9" />
-            <path d="M 380,0 L 190,148" stroke="#D8C4B0" stroke-width="2.5" stroke-dasharray="4 3" fill="none" />
-          </svg>
-
-          <!-- Pink Satin Ribbon Bow at V Tip -->
-          <div class="ribbon-bow" title="Click to open envelope">
-            <svg width="48" height="38" viewBox="0 0 60 48">
-              <path d="M 28,24 Q 22,38 14,46 Q 19,45 28,30 Z" fill="#F5B8CB" stroke="#E599B0" stroke-width="0.6" />
-              <path d="M 32,24 Q 38,38 46,46 Q 41,45 32,30 Z" fill="#F5B8CB" stroke="#E599B0" stroke-width="0.6" />
-              <path d="M 30,20 C 14,6 4,24 24,24 C 28,24 30,22 30,20 Z" fill="url(#bowGradient)" stroke="#E599B0" stroke-width="0.8" />
-              <path d="M 30,20 C 46,6 56,24 36,24 C 32,24 30,22 30,20 Z" fill="url(#bowGradient)" stroke="#E599B0" stroke-width="0.8" />
-              <ellipse cx="30" cy="21" rx="5" ry="6" fill="#F0A6BD" stroke="#DE87A2" stroke-width="0.8" />
-            </svg>
-          </div>
+          <img class="flap-lace" src="images/lace-flap.png" alt="" aria-hidden="true" style="display:block;position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;pointer-events:none;">
         </div>
       </div>
     </div>

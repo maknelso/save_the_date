@@ -50,6 +50,13 @@
     });
   }
 
+  // Instantly fill in the full invitation text (used when the typewriter
+  // animation was interrupted by clearing the timers).
+  function showFullInvitationCopy() {
+    if (invitationIntro) invitationIntro.textContent = 'You are warmly invited to';
+    if (invitationNames) invitationNames.textContent = "Suzy & Nelson's Wedding";
+  }
+
   function play() {
     timers.forEach(clearTimeout);
     timers = [];
@@ -58,25 +65,29 @@
     void env.offsetWidth; // Force reflow
     env.classList.add('in');
 
-    // Let the envelope grow into view before opening it, then give the card
-    // room to clear the pocket before expanding the gatefold.
-    at(1050, function () {
+    // Guests see the intact seal first; the flap opens, then the seal breaks.
+    at(1450, function () {
       env.classList.add('open');
     });
 
-    at(2450, function () {
+    // The seal stays whole while the flap begins to lift, then cracks.
+    at(1700, function () {
+      env.classList.add('seal-breaking');
+    });
+
+    at(2850, function () {
       env.classList.add('rise');
     });
 
-    at(4050, function () {
+    at(4450, function () {
       env.classList.add('done');
     });
 
-    at(5350, function () {
+    at(5750, function () {
       env.classList.add('unfold');
     });
 
-    at(7100, function () {
+    at(7500, function () {
       if (!$('rf').hidden) {
         $('fn').focus();
       }
@@ -135,6 +146,7 @@
   function openRsvpEnvelope() {
     timers.forEach(clearTimeout);
     timers = [];
+    showFullInvitationCopy();
     story.hidden = true;
     stage.hidden = false;
     play();
@@ -154,6 +166,7 @@
     closeStageBtn.addEventListener('click', function () {
       timers.forEach(clearTimeout);
       timers = [];
+      showFullInvitationCopy();
       env.className = 'env';
       stage.hidden = true;
       story.hidden = true;
