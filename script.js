@@ -57,37 +57,62 @@
     if (invitationNames) invitationNames.textContent = "Suzy & Nelson's Wedding";
   }
 
-  function play() {
+  // fromRect (optional): the on-screen box of the sealed-page envelope the
+  // guest just clicked. The stage envelope starts exactly there, so it is the
+  // SAME envelope in the SAME place, then glides to the centre.
+  function play(fromRect) {
     timers.forEach(clearTimeout);
     timers = [];
 
-    env.className = 'env';
+    // Snap everything to its starting state with no transitions.
+    env.className = 'env reset';
+    env.style.removeProperty('--fx');
+    env.style.removeProperty('--fy');
+    env.style.removeProperty('--fs');
     void env.offsetWidth; // Force reflow
-    env.classList.add('in');
 
-    // Guests see the intact seal first; the flap opens, then the seal breaks.
-    at(1450, function () {
+    if (fromRect && fromRect.width) {
+      env.className = 'env reset in'; // natural (centred) position
+      void env.offsetWidth;
+      var r = env.getBoundingClientRect();
+      env.style.setProperty('--fs', fromRect.width / r.width);
+      env.style.setProperty('--fx', (fromRect.left + fromRect.width / 2 - (r.left + r.width / 2)) + 'px');
+      env.style.setProperty('--fy', (fromRect.top + fromRect.height / 2 - (r.top + r.height / 2)) + 'px');
+      env.className = 'env reset flip'; // sit on top of the clicked envelope
+      void env.offsetWidth;
+      env.className = 'env flip';
+    } else {
+      env.className = 'env';
+    }
+    void env.offsetWidth;
+    env.classList.remove('flip');
+    env.classList.add('in'); // glide to the centre (or scale in on replay)
+
+    // Flap opens while the envelope settles; the seal cracks as it lifts.
+    at(750, function () {
       env.classList.add('open');
     });
 
-    // The seal stays whole while the flap begins to lift, then cracks.
-    at(1700, function () {
+    at(1000, function () {
       env.classList.add('seal-breaking');
     });
 
-    at(2850, function () {
+    // The card peeks out, then slides up and forward in one smooth motion.
+    at(1500, function () {
       env.classList.add('rise');
     });
 
-    at(4450, function () {
-      env.classList.add('done');
-    });
-
-    at(5750, function () {
+    // The card opens up...
+    at(3000, function () {
       env.classList.add('unfold');
     });
 
-    at(7500, function () {
+    // ...and only then does the envelope behind it fade away.
+    at(3800, function () {
+      env.classList.add('done');
+    });
+
+    at(5100, function () {
       if (!$('rf').hidden) {
         $('fn').focus();
       }
@@ -130,6 +155,7 @@
     env.className = 'env';
     if (miniEnvelope) miniEnvelope.classList.remove('is-opening', 'card-rising');
 
+    sealed.classList.remove('sealed-leaving');
     sealed.hidden = true;
     stage.hidden = true;
     story.classList.remove('is-arriving');
@@ -144,15 +170,26 @@
   }
 
   function openRsvpEnvelope() {
+    // Measure the clicked envelope before anything on the page changes.
+    var fromRect = (!sealed.hidden && miniEnvelope) ? miniEnvelope.getBoundingClientRect() : null;
+
     timers.forEach(clearTimeout);
     timers = [];
     showFullInvitationCopy();
     story.hidden = true;
     stage.hidden = false;
-    play();
-    at(300, function () {
+    play(fromRect);
+
+    if (fromRect) {
+      // Fade the rest of the sealed page away; the envelope itself stays.
+      sealed.classList.add('sealed-leaving');
+      at(700, function () {
+        sealed.hidden = true;
+        sealed.classList.remove('sealed-leaving');
+      });
+    } else {
       sealed.hidden = true;
-    });
+    }
   }
 
   var openSealedBtn = $('open-sealed-btn');
@@ -170,6 +207,7 @@
       env.className = 'env';
       stage.hidden = true;
       story.hidden = true;
+      sealed.classList.remove('sealed-leaving');
       sealed.hidden = false;
     });
   }
@@ -311,6 +349,7 @@
     env.className = 'env';
     stage.hidden = true;
     story.hidden = true;
+    sealed.classList.remove('sealed-leaving');
     sealed.hidden = true;
     pageBody.classList.remove('has-wallpaper');
     gate.hidden = false;

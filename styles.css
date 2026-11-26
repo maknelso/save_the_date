@@ -1582,3 +1582,82 @@ form input[type=text]:focus {
   font-size: clamp(15px, 4vw, 19px);
   line-height: 1.2;
 }
+
+/* =========================================
+   REALISTIC CARD-OUT-OF-ENVELOPE SEQUENCE
+   1. the clicked envelope stays put, then glides to centre
+   2. flap opens, card peeks out
+   3. card slides up in ONE smooth motion, staying behind the pocket edge
+      while it emerges, then ends up in front of the envelope
+   4. card opens (gatefold), then the envelope fades away
+   ========================================= */
+
+/* Same envelope, same frame: the stage envelope starts exactly on top of the
+   sealed-page envelope (position/size set from script.js), then glides. */
+.env.flip {
+  opacity: 1;
+  transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(var(--fs, 1));
+}
+
+.env.in {
+  transform: translate(0px, 0px) scale(1);
+  transition: opacity 0.35s ease-out, transform 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+/* The sealed page fades away around the envelope while it glides. */
+.sealed-leaving .sealed-card {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.sealed-leaving .envelope-preview {
+  visibility: hidden;
+}
+
+/* Wrapper keeps the pocket's V-shaped edge fixed in envelope space, so the
+   part of the card below it stays hidden while the card slides up. */
+.card-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  clip-path: polygon(-200% -300%, 300% -300%, 300% 300%, 100% 300%, 100% 100%, 100% 0%, 50% 56%, 0% 0%, 0% 100%, 0% 300%, -200% 300%);
+  transition: clip-path 1s ease;
+  will-change: clip-path;
+}
+
+/* Late in the slide the pocket edge sinks away, so the card ends up in
+   front of the envelope (hiding only the part it overlaps). */
+.rise .card-clip {
+  clip-path: polygon(-200% -300%, 300% -300%, 300% 300%, 100% 300%, 100% 100%, 100% 100%, 50% 100%, 0% 100%, 0% 100%, 0% 300%, -200% 300%);
+  transition: clip-path 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1s;
+}
+
+/* Fully released so the enlarged card is never cut off. */
+.done .card-clip {
+  clip-path: polygon(-200% -300%, 300% -300%, 300% 300%, 100% 300%, 100% 300%, 100% 300%, 50% 300%, 0% 300%, 0% 300%, 0% 300%, -200% 300%);
+  transition: clip-path 1s ease 0s;
+}
+
+.card {
+  position: absolute;
+  transition: transform 2.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* One continuous slide up and forward (no stop-and-restart). */
+.rise .card {
+  transform: translate(-50%, calc(-50% - 128px)) scale(0.72);
+}
+
+/* After the card has opened, it settles to full size. */
+.done .card {
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Snap back instantly when replaying (no visible rewind). */
+.env.reset,
+.env.reset *,
+.env.reset *::before,
+.env.reset *::after {
+  transition: none !important;
+}
