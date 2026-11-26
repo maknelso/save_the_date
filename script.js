@@ -271,8 +271,8 @@
           $('thanks-text').textContent = 'We are so excited to celebrate our wedding with you.';
           triggerConfetti();
         } else {
-          $('thanks-head').textContent = 'Thank You, ' + fn;
-          $('thanks-text').textContent = 'We will miss you at the celebration, but thank you for letting us know.';
+          $('thanks-head').textContent = 'We will miss you at our celebration!';
+          $('thanks-text').textContent = 'Thanks for letting us know.';
         }
       })
       .catch(function () {
