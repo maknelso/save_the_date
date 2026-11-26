@@ -39,7 +39,7 @@ body {
 body.has-wallpaper {
   background-color: #F7F4EE;
   background-image:
-    linear-gradient(rgba(247, 244, 238, 0.58), rgba(247, 244, 238, 0.58)),
+    linear-gradient(rgba(247, 244, 238, 0.38), rgba(247, 244, 238, 0.38)),
     url('images/guilin-wallpaper.jpg');
   background-position: center;
   background-size: cover;
@@ -282,15 +282,12 @@ button, input {
   display: block !important;
   z-index: 3;
   object-fit: fill;
-  /* A soft taupe multiply layer gives the ivory filigree definition without
-     reintroducing the source image's black ink. */
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   mix-blend-mode: multiply;
   opacity: 0.28;
   filter: sepia(0.35) saturate(0.5) brightness(1.28) contrast(0.72);
 }
 
-/* The custom lace SVG has transparent cutouts and a beige paper finish. */
 .env-mini::before {
   content: "";
   position: absolute;
@@ -650,8 +647,6 @@ button, input {
    STEP 4: SAVE THE DATE 3D ENVELOPE
    ========================================= */
 .stage-section {
-  /* The opened gatefold is two 400px panels wide. Keep stage controls
-     aligned to that full card, rather than the viewport or center panel. */
   --stage-card-width: min(800px, 90vw);
   --stage-card-top: calc(50% - 272px);
   position: relative;
@@ -815,7 +810,6 @@ button, input {
   z-index: 1;
 }
 
-/* The seal stays whole while the flap lifts, then cracks in two. */
 .seal-half {
   position: absolute;
   left: 50%;
@@ -926,7 +920,6 @@ button, input {
   width: var(--W);
   height: 520px;
   perspective: 1200px;
-  /* Starts small enough to sit completely inside the envelope pocket. */
   transform: translate(-50%, -50%) scale(0.37);
   transition: transform 1.25s cubic-bezier(0.22, 0.76, 0.3, 1);
   will-change: transform;
@@ -988,7 +981,6 @@ button, input {
   word-spacing: 0.08em;
 }
 
-/* Event Pill in RSVP (EXACTLY "Burnaby, BC") */
 .event-pill {
   margin: 4px 0 10px;
   padding: 5px 8px;
@@ -1140,11 +1132,15 @@ button, input {
   color: var(--strawflower-magenta);
 }
 
-/* Interior Portrait Frames */
+/* =========================================
+   INTERIOR PORTRAIT FRAMES
+   Left: 3 horizontal stacked bars with hover zoom
+   Right: Rectangular block matching the exact same height
+   ========================================= */
 .ph {
   width: 100%;
   aspect-ratio: 4/5;
-  border-radius: 999px 999px 6px 6px;
+  border-radius: 8px;
   border: 1px solid rgba(168, 27, 84, 0.3);
   background: #ffffff;
   display: flex;
@@ -1165,10 +1161,12 @@ button, input {
   color: var(--strawflower-rose);
 }
 
+/* Right Side: Rectangular Block matching left height */
 .cookie-portrait {
   padding: 0;
   overflow: hidden;
   cursor: zoom-in;
+  border-radius: 8px;
 }
 
 .cookie-portrait img {
@@ -1177,6 +1175,11 @@ button, input {
   display: block;
   object-fit: cover;
   object-position: center top;
+  transition: transform 0.35s ease;
+}
+
+.cookie-portrait:hover img {
+  transform: scale(1.04);
 }
 
 .cookie-portrait:focus-visible {
@@ -1184,41 +1187,49 @@ button, input {
   outline-offset: 3px;
 }
 
+/* Left Side: 3 Horizontal Bars with small gaps */
 .couple-portrait {
   position: relative;
-  padding: 4px;
-  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   cursor: zoom-in;
 }
 
-.couple-photo-stack {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 3px;
-  width: 100%;
-  height: 100%;
+.couple-photo-bar {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(168, 27, 84, 0.3);
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(82, 23, 52, 0.06);
 }
 
-.couple-photo-stack img {
+.couple-photo-bar img {
   width: 100%;
   height: 100%;
-  min-width: 0;
+  display: block;
   object-fit: cover;
+  transition: transform 0.35s ease;
 }
 
-.couple-photo-stack img:first-child {
-  grid-column: 1 / -1;
+/* Enlarge individual bar when hovered */
+.couple-photo-bar:hover img {
+  transform: scale(1.08);
 }
 
-.couple-photo-stack img:nth-child(1) { object-position: 60% center; }
-.couple-photo-stack img:nth-child(2) { object-position: 62% center; }
-.couple-photo-stack img:nth-child(3) { object-position: 75% center; }
+/* Focal point adjustments for horizontal framing */
+.couple-photo-bar:nth-child(1) img { object-position: 60% 25%; }
+.couple-photo-bar:nth-child(2) img { object-position: 62% 30%; }
+.couple-photo-bar:nth-child(3) img { object-position: 75% 35%; }
 
 .photo-count {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  right: 6px;
+  bottom: 6px;
   padding: 3px 7px;
   border-radius: 999px;
   background: rgba(56, 22, 40, 0.82);
@@ -1228,6 +1239,7 @@ button, input {
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+  pointer-events: none;
 }
 
 .couple-portrait:focus-visible {
@@ -1511,7 +1523,6 @@ form input[type=text]:focus {
   color: #ffffff;
 }
 
-/* Replay button at top-left of the envelope stage (mirrors the X) */
 .back-btn {
   position: absolute;
   top: var(--stage-card-top);
@@ -1585,15 +1596,7 @@ form input[type=text]:focus {
 
 /* =========================================
    REALISTIC CARD-OUT-OF-ENVELOPE SEQUENCE
-   1. the clicked envelope stays put, then glides to centre
-   2. flap opens, card peeks out
-   3. card slides up in ONE smooth motion, staying behind the pocket edge
-      while it emerges, then ends up in front of the envelope
-   4. card opens (gatefold), then the envelope fades away
    ========================================= */
-
-/* Same envelope, same frame: the stage envelope starts exactly on top of the
-   sealed-page envelope (position/size set from script.js), then glides. */
 .env.flip {
   opacity: 1;
   transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(var(--fs, 1));
@@ -1604,7 +1607,6 @@ form input[type=text]:focus {
   transition: opacity 0.35s ease-out, transform 0.8s cubic-bezier(0.45, 0, 0.2, 1);
 }
 
-/* The sealed page fades away around the envelope while it glides. */
 .sealed-leaving .sealed-card {
   opacity: 0;
   transition: opacity 0.6s ease;
@@ -1614,8 +1616,6 @@ form input[type=text]:focus {
   visibility: hidden;
 }
 
-/* Wrapper keeps the pocket's V-shaped edge fixed in envelope space, so the
-   part of the card below it stays hidden while the card slides up. */
 .card-clip {
   position: absolute;
   inset: 0;
@@ -1625,14 +1625,11 @@ form input[type=text]:focus {
   will-change: clip-path;
 }
 
-/* Late in the slide the pocket edge sinks away, so the card ends up in
-   front of the envelope (hiding only the part it overlaps). */
 .rise .card-clip {
   clip-path: polygon(-200% -300%, 300% -300%, 300% 300%, 100% 300%, 100% 100%, 100% 100%, 50% 100%, 0% 100%, 0% 100%, 0% 300%, -200% 300%);
   transition: clip-path 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1s;
 }
 
-/* Fully released so the enlarged card is never cut off. */
 .done .card-clip {
   clip-path: polygon(-200% -300%, 300% -300%, 300% 300%, 100% 300%, 100% 300%, 100% 300%, 50% 300%, 0% 300%, 0% 300%, 0% 300%, -200% 300%);
   transition: clip-path 1s ease 0s;
@@ -1643,18 +1640,15 @@ form input[type=text]:focus {
   transition: transform 2.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* One continuous slide up and forward (no stop-and-restart). */
 .rise .card {
   transform: translate(-50%, calc(-50% - 128px)) scale(0.72);
 }
 
-/* After the card has opened, it settles to full size. */
 .done .card {
   transform: translate(-50%, -50%) scale(1);
   transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Snap back instantly when replaying (no visible rewind). */
 .env.reset,
 .env.reset *,
 .env.reset *::before,
