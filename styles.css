@@ -1545,3 +1545,39 @@ form input[type=text]:focus {
     animation: none !important;
   }
 }
+
+/* =========================================
+   WEDDING COUNTDOWN (days : hours : minutes)
+   ========================================= */
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(6px, 2vw, 12px);
+  margin-top: 14px;
+  font-family: 'Great Vibes', var(--dis);
+  color: var(--strawflower-magenta);
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(54px, 16vw, 72px);
+}
+
+.cd-num {
+  font-size: clamp(32px, 9vw, 46px);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-sep {
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.1;
+}
+
+.cd-label {
+  font-size: clamp(15px, 4vw, 19px);
+  line-height: 1.2;
+}

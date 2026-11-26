@@ -425,4 +425,17 @@
     if (e.key === 'Escape') closeLightbox();
   });
 
+  // Countdown to Sept 11, 2027, 4:00 PM Vancouver time (PDT, UTC-7)
+  var WEDDING = new Date('2027-09-11T16:00:00-07:00');
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tickCountdown() {
+    var ms = WEDDING.getTime() - Date.now();
+    var mins = ms > 0 ? Math.floor(ms / 60000) : 0;
+    $('cd-d').textContent = pad(Math.floor(mins / 1440));
+    $('cd-h').textContent = pad(Math.floor((mins % 1440) / 60));
+    $('cd-m').textContent = pad(mins % 60);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
 })();
