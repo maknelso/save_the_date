@@ -50,35 +50,29 @@
     });
   }
 
-  // Instantly fill in the full invitation text (used when the typewriter
-  // animation was interrupted by clearing the timers).
   function showFullInvitationCopy() {
     if (invitationIntro) invitationIntro.textContent = 'You are warmly invited to';
     if (invitationNames) invitationNames.textContent = "Suzy & Nelson's Wedding";
   }
 
-  // fromRect (optional): the on-screen box of the sealed-page envelope the
-  // guest just clicked. The stage envelope starts exactly there, so it is the
-  // SAME envelope in the SAME place, then glides to the centre.
   function play(fromRect) {
     timers.forEach(clearTimeout);
     timers = [];
 
-    // Snap everything to its starting state with no transitions.
     env.className = 'env reset';
     env.style.removeProperty('--fx');
     env.style.removeProperty('--fy');
     env.style.removeProperty('--fs');
-    void env.offsetWidth; // Force reflow
+    void env.offsetWidth;
 
     if (fromRect && fromRect.width) {
-      env.className = 'env reset in'; // natural (centred) position
+      env.className = 'env reset in';
       void env.offsetWidth;
       var r = env.getBoundingClientRect();
       env.style.setProperty('--fs', fromRect.width / r.width);
       env.style.setProperty('--fx', (fromRect.left + fromRect.width / 2 - (r.left + r.width / 2)) + 'px');
       env.style.setProperty('--fy', (fromRect.top + fromRect.height / 2 - (r.top + r.height / 2)) + 'px');
-      env.className = 'env reset flip'; // sit on top of the clicked envelope
+      env.className = 'env reset flip';
       void env.offsetWidth;
       env.className = 'env flip';
     } else {
@@ -86,9 +80,8 @@
     }
     void env.offsetWidth;
     env.classList.remove('flip');
-    env.classList.add('in'); // glide to the centre (or scale in on replay)
+    env.classList.add('in');
 
-    // Flap opens while the envelope settles; the seal cracks as it lifts.
     at(750, function () {
       env.classList.add('open');
     });
@@ -97,17 +90,14 @@
       env.classList.add('seal-breaking');
     });
 
-    // The card peeks out, then slides up and forward in one smooth motion.
     at(1500, function () {
       env.classList.add('rise');
     });
 
-    // The card opens up...
     at(3000, function () {
       env.classList.add('unfold');
     });
 
-    // ...and only then does the envelope behind it fade away.
     at(3800, function () {
       env.classList.add('done');
     });
@@ -140,7 +130,7 @@
     } else {
       $('err').textContent = 'That password isn’t right. Please try again.';
       gate.classList.remove('shake');
-      void gate.offsetWidth; // Force reflow
+      void gate.offsetWidth;
       gate.classList.add('shake');
       setTimeout(function () {
         gate.classList.remove('shake');
@@ -170,7 +160,6 @@
   }
 
   function openRsvpEnvelope() {
-    // Measure the clicked envelope before anything on the page changes.
     var fromRect = (!sealed.hidden && miniEnvelope) ? miniEnvelope.getBoundingClientRect() : null;
 
     timers.forEach(clearTimeout);
@@ -181,7 +170,6 @@
     play(fromRect);
 
     if (fromRect) {
-      // Fade the rest of the sealed page away; the envelope itself stays.
       sealed.classList.add('sealed-leaving');
       at(700, function () {
         sealed.hidden = true;
@@ -198,7 +186,6 @@
   var envelopePreview = $('envelope-preview');
   if (envelopePreview) envelopePreview.addEventListener('click', openRsvpEnvelope);
 
-  // Close X button on 3D envelope stage returns to Photos Page
   if (closeStageBtn) {
     closeStageBtn.addEventListener('click', function () {
       timers.forEach(clearTimeout);
@@ -212,7 +199,6 @@
     });
   }
 
-  // STEP 3 -> STEP 4: User clicks shaking RSVP envelope to open Save The Date envelope
   var shakingRsvpBtn = $('shaking-rsvp-btn');
   if (shakingRsvpBtn) {
     shakingRsvpBtn.addEventListener('click', function () {
@@ -220,7 +206,6 @@
     });
   }
 
-  // Flap bow click in 3D envelope also plays if closed
   var bow = document.querySelector('.ribbon-bow');
   if (bow) {
     bow.addEventListener('click', function () {
@@ -282,8 +267,6 @@
     var fn = $('fn').value.trim();
     var ln = $('ln').value.trim();
 
-    // Keep the guest-facing salutation polished even if a name was entered
-    // in lowercase.
     fn = fn ? fn.charAt(0).toUpperCase() + fn.slice(1).toLowerCase() : '';
     $('fn').value = fn;
 
@@ -324,7 +307,6 @@
   $('yes').addEventListener('click', function () { rsvp('yes'); });
   $('no').addEventListener('click', function () { rsvp('no'); });
 
-  // Replay
   function resetAndPlay() {
     $('rf').reset();
     $('rf').hidden = false;
@@ -338,11 +320,8 @@
   }
 
   if (replayBtn) replayBtn.addEventListener('click', resetAndPlay);
-
-  // Back to Photos Page
   if (backPhotosBtn) backPhotosBtn.addEventListener('click', showStory);
 
-  // Lock / Back to Gate
   if (lockBtn) lockBtn.addEventListener('click', function () {
     timers.forEach(clearTimeout);
     timers = [];
@@ -363,7 +342,6 @@
     $('pw').focus();
   });
 
-  // Stage replay button (top-left, next to the X)
   $('stage-replay-btn').addEventListener('click', function () {
     resetAndPlay();
   });
@@ -376,7 +354,7 @@
 
   function openLightbox(card) {
     lbLastFocus = document.activeElement;
-    lightbox.classList.remove('gallery-open');
+    lightbox.classList.remove('gallery-open', 'cookie-gallery-open');
     var clone = card.cloneNode(true);
     clone.removeAttribute('role');
     clone.removeAttribute('tabindex');
@@ -390,7 +368,7 @@
   function closeLightbox() {
     if (lightbox.hidden) return;
     lightbox.hidden = true;
-    lightbox.classList.remove('gallery-open');
+    lightbox.classList.remove('gallery-open', 'cookie-gallery-open');
     lbBody.innerHTML = '';
     if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
   }
@@ -409,18 +387,37 @@
     });
   });
 
-  // Cookie's portrait uses the supplied photo; open the uncropped image so
-  // guests can read the speech bubble as well as see Cookie clearly.
+  // Cookie's portrait gallery: opens both full uncropped photos side by side
   var cookiePortrait = document.querySelector('.cookie-portrait');
-  function openCookieLightbox() {
+  function openCookieLightbox(startIndex) {
     lbLastFocus = document.activeElement;
     lightbox.classList.remove('gallery-open');
-    lbBody.innerHTML = '<img class="cookie-lightbox-image" src="images/cookie_with_caption.jpeg" alt="Cookie saying: My pawrents are getting married! I hope you can attend!">';
+    lightbox.classList.add('cookie-gallery-open');
+    lbBody.innerHTML =
+      '<div class="cookie-lightbox-gallery">' +
+        '<img src="images/cookie_vest_speechbbl.jpeg" alt="Cookie saying: My humans are getting MARRIED!!!">' +
+        '<img src="images/cookie_speechbubble1.jpeg" alt="Cookie saying: My pawrents are getting married! I hope you can attend!~">' +
+      '</div>';
+    var gallery = lbBody.querySelector('.cookie-lightbox-gallery');
+    if (typeof startIndex === 'number') gallery.className = 'cookie-lightbox-gallery focus-' + startIndex;
+    gallery.querySelectorAll('img').forEach(function (image, index) {
+      image.addEventListener('mouseenter', function () {
+        gallery.className = 'cookie-lightbox-gallery focus-' + index;
+      });
+    });
+    gallery.addEventListener('mouseleave', function () {
+      gallery.className = 'cookie-lightbox-gallery';
+    });
     lightbox.hidden = false;
     lbClose.focus();
   }
   if (cookiePortrait) {
-    cookiePortrait.addEventListener('click', openCookieLightbox);
+    cookiePortrait.addEventListener('click', function (e) {
+      var imgs = Array.prototype.slice.call(cookiePortrait.querySelectorAll('img'));
+      var hit = e.target.closest ? e.target.closest('img') : null;
+      var idx = hit ? imgs.indexOf(hit) : -1;
+      openCookieLightbox(idx >= 0 ? idx : undefined);
+    });
     cookiePortrait.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -430,11 +427,13 @@
   }
 
   var couplePortrait = document.querySelector('.couple-portrait');
-  function openCoupleLightbox() {
+  function openCoupleLightbox(startIndex) {
     lbLastFocus = document.activeElement;
+    lightbox.classList.remove('cookie-gallery-open');
     lightbox.classList.add('gallery-open');
-    lbBody.innerHTML = '<div class="couple-lightbox-gallery"><img src="images/suzy_w_ring.JPG" alt="Suzy showing her engagement ring"><img src="images/stare_on_stairs.JPG" alt="Suzy and Nelson together on the stairs"><img src="images/heart_photo.JPG" alt="Suzy and Nelson beneath a heart-shaped arch"></div>';
+    lbBody.innerHTML = '<div class="couple-lightbox-gallery"><img src="images/pic1.JPG" alt="Suzy and Nelson walking hand in hand in front of the mountains"><img src="images/pic2.JPG" alt="Suzy and Nelson holding hands on a swing"><img src="images/pic3.JPG" alt="Suzy and Nelson sitting together at a table"></div>';
     var gallery = lbBody.querySelector('.couple-lightbox-gallery');
+    if (typeof startIndex === 'number') gallery.className = 'couple-lightbox-gallery focus-' + startIndex;
     gallery.querySelectorAll('img').forEach(function (image, index) {
       image.addEventListener('mouseenter', function () {
         gallery.className = 'couple-lightbox-gallery focus-' + index;
@@ -447,12 +446,43 @@
     lbClose.focus();
   }
   if (couplePortrait) {
-    couplePortrait.addEventListener('click', openCoupleLightbox);
+    couplePortrait.addEventListener('click', function (e) {
+      var imgs = Array.prototype.slice.call(couplePortrait.querySelectorAll('img'));
+      var hit = e.target.closest ? e.target.closest('img') : null;
+      var idx = hit ? imgs.indexOf(hit) : -1;
+      openCoupleLightbox(idx >= 0 ? idx : undefined);
+    });
     couplePortrait.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openCoupleLightbox();
       }
+    });
+  }
+
+  // Left flap: hovering one of the three photos opens it up (others shrink)
+  var coupleStack = document.querySelector('.couple-photo-stack');
+  if (coupleStack) {
+    coupleStack.querySelectorAll('img').forEach(function (image, index) {
+      image.addEventListener('mouseenter', function () {
+        coupleStack.className = 'couple-photo-stack focus-' + index;
+      });
+    });
+    coupleStack.addEventListener('mouseleave', function () {
+      coupleStack.className = 'couple-photo-stack';
+    });
+  }
+
+  // Right flap: hovering one of Cookie's two photos opens it up (the other shrinks)
+  var cookieStack = document.querySelector('.cookie-photo-stack');
+  if (cookieStack) {
+    cookieStack.querySelectorAll('img').forEach(function (image, index) {
+      image.addEventListener('mouseenter', function () {
+        cookieStack.className = 'cookie-photo-stack focus-' + index;
+      });
+    });
+    cookieStack.addEventListener('mouseleave', function () {
+      cookieStack.className = 'cookie-photo-stack';
     });
   }
 
