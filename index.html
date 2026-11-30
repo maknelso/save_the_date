@@ -161,21 +161,13 @@
             
             <div class="rsvp-title">RSVP</div>
 
-            <!-- Form: placeholders "firstname" and "lastname" -->
+            <!-- Household RSVP Form (populated dynamically from ?code=...) -->
             <form id="rf" novalidate>
-              <div class="field">
-                <label for="fn">First Name</label>
-                <input id="fn" type="text" placeholder="firstname" autocomplete="given-name" autocapitalize="words">
-              </div>
-              <div class="field">
-                <label for="ln">Last Name</label>
-                <input id="ln" type="text" placeholder="lastname" autocomplete="family-name" autocapitalize="words">
-              </div>
+              <div id="guest-loading" class="guest-loading" hidden>Loading your invitation…</div>
+              <div id="guest-rows" class="guest-rows"></div>
               <div class="msg" id="msg" role="alert"></div>
-              
               <div class="opts">
-                <button class="rb yes" id="yes" type="button">Joyfully accept</button>
-                <button class="rb no" id="no" type="button">Regretfully decline</button>
+                <button class="rb yes" id="submit-rsvp" type="submit">Submit RSVP</button>
               </div>
             </form>
 
@@ -202,7 +194,6 @@
                   <img src="images/pic3.JPG" alt="">
                 </div>
               </div>
-              <p class="portrait-name">Click for Suzy &amp; Nelson's engagement photos</p>
             </div>
           </div>
 
@@ -222,7 +213,6 @@
                   <img src="images/cookie_speechbubble1.jpeg" alt="Cookie saying: My pawrents are getting married! I hope you can attend!~">
                 </div>
               </div>
-              <p class="portrait-name">Click to see what Cookie is saying</p>
             </div>
           </div>
 

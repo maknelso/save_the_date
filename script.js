@@ -1,6 +1,6 @@
 (function () {
   var PASSWORD = '88888888';
-  var SHEET_URL = ''; // Paste your Google Apps Script web app URL here
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyyy6byRJm3VfejmNPc5bF_azsSQH3pEawjbQ82xaxbkOFBbLaDOs-J3X8D6dw6dKbeCg/exec';
 
   var $ = function (id) {
     return document.getElementById(id);
@@ -21,11 +21,103 @@
   var miniEnvelope = document.querySelector('.env-mini');
   var timers = [];
 
+  var inviteCode = (new URLSearchParams(window.location.search).get('code') || '').trim();
+  var householdData = null;
+  var householdPromise = null;
+
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function at(ms, fn) {
     timers.push(setTimeout(fn, calm ? 0 : ms));
   }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+
+  function formatNameCase(str) {
+    var s = String(str || '').trim();
+    if (!s) return '';
+    return s.split(/\s+/).map(function (part) {
+      return part.charAt(0).toUpperCase() + part.slice(1);
+    }).join(' ');
+  }
+
+  // Prefetch household immediately on page load so Apps Script cold-start finishes
+  // while the guest is entering the password and viewing the sealed envelope.
+  function loadHousehold() {
+    var loadingEl = $('guest-loading');
+    var submitBtn = $('submit-rsvp');
+
+    if (!inviteCode) {
+      $('msg').textContent = 'Please open this page using your personal invitation link.';
+      if (submitBtn) submitBtn.disabled = true;
+      return Promise.resolve(null);
+    }
+
+    if (!SHEET_URL) {
+      $('msg').textContent = 'RSVP endpoint is not configured yet.';
+      if (submitBtn) submitBtn.disabled = true;
+      return Promise.resolve(null);
+    }
+
+    if (householdPromise) return householdPromise;
+
+    if (loadingEl) loadingEl.hidden = false;
+    if (submitBtn) submitBtn.disabled = true;
+
+    householdPromise = fetch(SHEET_URL + '?code=' + encodeURIComponent(inviteCode))
+      .then(function (res) {
+        if (!res.ok) throw new Error('Network error');
+        return res.json();
+      })
+      .then(function (data) {
+        if (loadingEl) loadingEl.hidden = true;
+        if (!data || data.error || !Array.isArray(data.guests) || data.guests.length === 0) {
+          $('msg').textContent = 'We could not find that invitation code. Please check your link.';
+          return null;
+        }
+        householdData = data;
+        $('msg').textContent = '';
+        renderGuestRows(data.guests);
+        if (submitBtn) submitBtn.disabled = false;
+        return data;
+      })
+      .catch(function () {
+        if (loadingEl) loadingEl.hidden = true;
+        householdPromise = null;
+        $('msg').textContent = 'Could not load guest list. Please refresh and try again.';
+        return null;
+      });
+
+    return householdPromise;
+  }
+
+  function renderGuestRows(guests) {
+    var container = $('guest-rows');
+    if (!container) return;
+    container.innerHTML = '';
+
+    guests.forEach(function (g, idx) {
+      var row = document.createElement('div');
+      row.className = 'guest-row';
+      row.innerHTML =
+        '<input type="text" class="g-first" placeholder="First name" aria-label="Guest ' + (idx + 1) + ' first name" value="' + escapeHtml(g.first_name) + '">' +
+        '<input type="text" class="g-last" placeholder="Last name" aria-label="Guest ' + (idx + 1) + ' last name" value="' + escapeHtml(g.last_name) + '">' +
+        '<div class="toggle-pill" role="radiogroup" aria-label="Response for ' + escapeHtml(g.first_name || ('Guest ' + (idx + 1))) + '">' +
+          '<input type="radio" id="yes-' + idx + '" name="attending-' + idx + '" value="yes">' +
+          '<label for="yes-' + idx + '" title="Joyfully accept">Accept</label>' +
+          '<input type="radio" id="no-' + idx + '" name="attending-' + idx + '" value="no">' +
+          '<label for="no-' + idx + '" title="Regretfully decline">Decline</label>' +
+        '</div>';
+      container.appendChild(row);
+    });
+  }
+
+  // Start prefetch immediately
+  loadHousehold();
 
   function typeText(element, text, delay, done) {
     if (!element) return;
@@ -104,7 +196,8 @@
 
     at(5100, function () {
       if (!$('rf').hidden) {
-        $('fn').focus();
+        var firstToggle = document.querySelector('#guest-rows input[type="radio"]');
+        if (firstToggle) firstToggle.focus();
       }
     });
 
@@ -120,6 +213,7 @@
 
     if (val === PASSWORD) {
       $('err').textContent = '';
+      if (!householdData) loadHousehold();
       gate.classList.add('leave');
       setTimeout(function () {
         gate.hidden = true;
@@ -226,10 +320,6 @@
     });
   }
 
-  $('rf').addEventListener('submit', function (e) {
-    e.preventDefault();
-  });
-
   // Confetti burst
   function triggerConfetti() {
     var colors = ['#A81B54', '#D24D85', '#A679AD', '#D47053', '#F5B8CB'];
@@ -262,33 +352,67 @@
     }
   }
 
-  // RSVP Form Handler
-  function rsvp(attending) {
-    var fn = $('fn').value.trim();
-    var ln = $('ln').value.trim();
-
-    fn = fn ? fn.charAt(0).toUpperCase() + fn.slice(1).toLowerCase() : '';
-    $('fn').value = fn;
-
-    if (!fn || !ln) {
-      $('msg').textContent = 'Please enter both first and last name.';
-      (fn ? $('ln') : $('fn')).focus();
+  // Household RSVP Form Submission
+  $('rf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var rows = document.querySelectorAll('.guest-row');
+    if (!rows.length) {
+      $('msg').textContent = 'No guest entries loaded. Please refresh your invitation link.';
       return;
     }
 
-    $('msg').textContent = '';
-    var buttons = [$('yes'), $('no')];
-    buttons.forEach(function (btn) { btn.disabled = true; });
-    $(attending).textContent = 'Sending…';
+    var responses = [];
+    for (var i = 0; i < rows.length; i++) {
+      var firstInput = rows[i].querySelector('.g-first');
+      var lastInput = rows[i].querySelector('.g-last');
+      var fn = formatNameCase(firstInput.value);
+      var ln = formatNameCase(lastInput.value);
+      firstInput.value = fn;
+      lastInput.value = ln;
 
-    send({ first: fn, last: ln, attending: attending })
+      var checked = rows[i].querySelector('input[type="radio"]:checked');
+
+      if (!fn || !ln) {
+        $('msg').textContent = 'Please enter both first and last name for guest #' + (i + 1) + '.';
+        (fn ? lastInput : firstInput).focus();
+        return;
+      }
+
+      if (!checked) {
+        $('msg').textContent = 'Please select Accept or Decline for ' + fn + '.';
+        rows[i].querySelector('input[value="yes"]').focus();
+        return;
+      }
+
+      responses.push({
+        first_name: fn,
+        last_name: ln,
+        attending: checked.value
+      });
+    }
+
+    $('msg').textContent = '';
+    var submitBtn = $('submit-rsvp');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    send({
+      code: inviteCode,
+      label: householdData ? householdData.label : '',
+      responses: responses
+    })
       .then(function () {
         $('rf').hidden = true;
         var thanks = $('thanks');
         thanks.hidden = false;
 
-        if (attending === 'yes') {
-          $('thanks-head').textContent = 'Thank You, ' + fn;
+        var acceptedGuests = responses.filter(function (r) { return r.attending === 'yes'; });
+        if (acceptedGuests.length > 0) {
+          var namesList = acceptedGuests.map(function (r) { return r.first_name; });
+          var greetingName = namesList.length === 1
+            ? namesList[0]
+            : namesList.slice(0, -1).join(', ') + ' & ' + namesList[namesList.length - 1];
+          $('thanks-head').textContent = 'Thank You, ' + greetingName;
           $('thanks-text').textContent = 'We are so excited to celebrate our wedding with you.';
           triggerConfetti();
         } else {
@@ -298,24 +422,23 @@
       })
       .catch(function () {
         $('msg').textContent = 'Sorry, that didn’t send. Please try again.';
-        buttons.forEach(function (btn) { btn.disabled = false; });
-        $('yes').textContent = 'Joyfully accept';
-        $('no').textContent = 'Regretfully decline';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit RSVP';
       });
-  }
-
-  $('yes').addEventListener('click', function () { rsvp('yes'); });
-  $('no').addEventListener('click', function () { rsvp('no'); });
+  });
 
   function resetAndPlay() {
-    $('rf').reset();
     $('rf').hidden = false;
     $('thanks').hidden = true;
     $('msg').textContent = '';
-    $('yes').disabled = false;
-    $('no').disabled = false;
-    $('yes').textContent = 'Joyfully accept';
-    $('no').textContent = 'Regretfully decline';
+    var submitBtn = $('submit-rsvp');
+    if (submitBtn) {
+      submitBtn.disabled = !householdData;
+      submitBtn.textContent = 'Submit RSVP';
+    }
+    if (householdData && householdData.guests) {
+      renderGuestRows(householdData.guests);
+    }
     play();
   }
 
@@ -335,9 +458,9 @@
     gate.classList.remove('leave');
     $('pw').value = '';
     $('err').textContent = '';
-    replayBtn.hidden = true;
-    backPhotosBtn.hidden = true;
-    lockBtn.hidden = true;
+    if (replayBtn) replayBtn.hidden = true;
+    if (backPhotosBtn) backPhotosBtn.hidden = true;
+    if (lockBtn) lockBtn.hidden = true;
     closeLightbox();
     $('pw').focus();
   });
