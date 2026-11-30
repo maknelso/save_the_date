@@ -45,8 +45,6 @@
     }).join(' ');
   }
 
-  // Prefetch household immediately on page load so Apps Script cold-start finishes
-  // while the guest is entering the password and viewing the sealed envelope.
   function loadHousehold() {
     var loadingEl = $('guest-loading');
     var submitBtn = $('submit-rsvp');
@@ -116,7 +114,6 @@
     });
   }
 
-  // Start prefetch immediately
   loadHousehold();
 
   function typeText(element, text, delay, done) {
@@ -206,7 +203,6 @@
     if (lockBtn) lockBtn.hidden = false;
   }
 
-  // STEP 1 -> STEP 2: Password Gate Submission
   $('gf').addEventListener('submit', function (e) {
     e.preventDefault();
     var val = $('pw').value.trim();
@@ -232,7 +228,6 @@
     }
   });
 
-  // STEP 2 -> STEP 3: User clicks sealed envelope to view Photos Page
   function showStory(animateArrival) {
     timers.forEach(clearTimeout);
     timers = [];
@@ -309,7 +304,6 @@
     });
   }
 
-  // Google Sheets Submission
   function send(payload) {
     if (!SHEET_URL) return Promise.resolve();
     return fetch(SHEET_URL, {
@@ -320,7 +314,6 @@
     });
   }
 
-  // Confetti burst
   function triggerConfetti() {
     var colors = ['#A81B54', '#D24D85', '#A679AD', '#D47053', '#F5B8CB'];
     var container = document.querySelector('.envelope-container') || stage;
@@ -352,7 +345,6 @@
     }
   }
 
-  // Household RSVP Form Submission
   $('rf').addEventListener('submit', function (e) {
     e.preventDefault();
     var rows = document.querySelectorAll('.guest-row');
@@ -469,7 +461,6 @@
     resetAndPlay();
   });
 
-  // Photo lightbox: click a photo to enlarge, X / Esc / backdrop to close
   var lightbox = $('lightbox');
   var lbBody = $('lightbox-body');
   var lbClose = $('lightbox-close');
@@ -510,7 +501,6 @@
     });
   });
 
-  // Cookie's portrait gallery: opens both full uncropped photos side by side
   var cookiePortrait = document.querySelector('.cookie-portrait');
   function openCookieLightbox(startIndex) {
     lbLastFocus = document.activeElement;
@@ -583,7 +573,6 @@
     });
   }
 
-  // Left flap: hovering one of the three photos opens it up (others shrink)
   var coupleStack = document.querySelector('.couple-photo-stack');
   if (coupleStack) {
     coupleStack.querySelectorAll('img').forEach(function (image, index) {
@@ -596,7 +585,6 @@
     });
   }
 
-  // Right flap: hovering one of Cookie's two photos opens it up (the other shrinks)
   var cookieStack = document.querySelector('.cookie-photo-stack');
   if (cookieStack) {
     cookieStack.querySelectorAll('img').forEach(function (image, index) {
@@ -617,7 +605,6 @@
     if (e.key === 'Escape') closeLightbox();
   });
 
-  // Countdown to Sept 11, 2027, 4:00 PM Vancouver time (PDT, UTC-7)
   var WEDDING = new Date('2027-09-11T16:00:00-07:00');
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function tickCountdown() {
