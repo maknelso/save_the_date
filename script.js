@@ -106,9 +106,9 @@
         '<input type="text" class="g-last" placeholder="Last name" aria-label="Guest ' + (idx + 1) + ' last name" value="' + escapeHtml(g.last_name) + '">' +
         '<div class="toggle-pill" role="radiogroup" aria-label="Response for ' + escapeHtml(g.first_name || ('Guest ' + (idx + 1))) + '">' +
           '<input type="radio" id="yes-' + idx + '" name="attending-' + idx + '" value="yes">' +
-          '<label for="yes-' + idx + '" title="Joyfully accept">Accept</label>' +
+          '<label for="yes-' + idx + '" title="Joyfully accept">Joyfully Accept</label>' +
           '<input type="radio" id="no-' + idx + '" name="attending-' + idx + '" value="no">' +
-          '<label for="no-' + idx + '" title="Regretfully decline">Decline</label>' +
+          '<label for="no-' + idx + '" title="Regretfully decline">Regretfully Decline</label>' +
         '</div>';
       container.appendChild(row);
     });
@@ -132,17 +132,18 @@
   }
 
   function revealInvitationCopy() {
-    typeText(invitationIntro, 'You are warmly invited to', 180, function () {
-      at(1100, function () {
+    typeText(invitationIntro, 'Save the Date', 180, function () {
+      at(700, function () {
         typeText(invitationNames, "Suzy & Nelson's Wedding", 210);
       });
     });
   }
 
   function showFullInvitationCopy() {
-    if (invitationIntro) invitationIntro.textContent = 'You are warmly invited to';
+    if (invitationIntro) invitationIntro.textContent = 'Save the Date';
     if (invitationNames) invitationNames.textContent = "Suzy & Nelson's Wedding";
   }
+
 
   function play(fromRect) {
     timers.forEach(clearTimeout);
@@ -415,7 +416,7 @@
       .catch(function () {
         $('msg').textContent = 'Sorry, that didn’t send. Please try again.';
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit RSVP';
+        submitBtn.textContent = 'SUBMIT';
       });
   });
 
@@ -426,7 +427,7 @@
     var submitBtn = $('submit-rsvp');
     if (submitBtn) {
       submitBtn.disabled = !householdData;
-      submitBtn.textContent = 'Submit RSVP';
+      submitBtn.textContent = 'SUBMIT';
     }
     if (householdData && householdData.guests) {
       renderGuestRows(householdData.guests);

@@ -15,6 +15,7 @@
   <!-- STEP 1: PASSWORD GATE -->
   <section id="gate">
     <h1>S&amp;N</h1>
+    <img class="gate-logo" src="images/van_sea_logo_2.png" alt="Vancouver and Seattle skyline">
     <p>Please enter password:</p>
     
     <form id="gf" class="row" autocomplete="off">
@@ -32,7 +33,7 @@
   <!-- STEP 2: SEALED ENVELOPE (DOES NOT OPEN UNTIL CLICKED) -->
   <section id="sealed" hidden>
     <div class="sealed-card">
-      <div class="sealed-eyebrow" id="invitation-intro" aria-label="You are warmly invited to"></div>
+      <div class="sealed-eyebrow" id="invitation-intro" aria-label="Suzy and Nelson's Wedding"></div>
       <h2 class="sealed-names" id="invitation-names" aria-label="Suzy and Nelson's Wedding"></h2>
 
       <div class="envelope-preview floating-envelope" id="envelope-preview" title="Click to open">
@@ -148,7 +149,6 @@
           
           <!-- Inside Center Panel (RSVP) -->
           <div class="inside">
-            <div class="card-eyebrow">Save the Date</div>
             <h2>Suzy &amp; Nelson's Wedding</h2>
             
             <!-- WEDDING DATE & LOCATION: EXACTLY "Burnaby, BC" (NOT ALL CAPS) -->
@@ -159,7 +159,7 @@
 
             <div class="card-divider"></div>
             
-            <div class="rsvp-title">RSVP</div>
+            <div class="rsvp-title">Will you be joining us?</div>
 
             <!-- Household RSVP Form (populated dynamically from ?code=...) -->
             <form id="rf" novalidate>
@@ -167,7 +167,7 @@
               <div id="guest-rows" class="guest-rows"></div>
               <div class="msg" id="msg" role="alert"></div>
               <div class="opts">
-                <button class="rb yes" id="submit-rsvp" type="submit">Submit RSVP</button>
+                <button class="rb yes" id="submit-rsvp" type="submit">SUBMIT</button>
               </div>
             </form>
 
@@ -181,8 +181,7 @@
           <div class="door l">
             <div class="face f">
               <div class="cov">
-                <div class="kick">Save the Date</div>
-                <div class="names">Suzy &amp; Nelson's Wedding</div>
+                <div class="names">S&amp;N</div>
               </div>
             </div>
             <!-- Suzy & Nelson interior portrait -->
@@ -201,8 +200,7 @@
           <div class="door r">
             <div class="face f">
               <div class="cov">
-                <div class="kick">Save the Date</div>
-                <div class="names">Suzy &amp; Nelson's Wedding</div>
+                <div class="names">S&amp;N</div>
               </div>
             </div>
             <!-- Cookie the Cat interior portraits (two stacked horizontal boxes) -->

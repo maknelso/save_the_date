@@ -1,24 +1,24 @@
 /* Suzy & Nelson — Save the Date Styling
-   Bespoke Strawflower, Statice, and Lace Palette with Visible Floral Background
+   Warm Champagne Beige & Bronze-Brown Palette
 */
 
 :root {
   box-sizing: border-box;
-  --bg: #F7F4EE;
-  --ink: #381628;
-  --ink-muted: #6B4B5B;
-  --strawflower-magenta: #A81B54;
-  --strawflower-rose: #D24D85;
-  --statice-lilac: #A679AD;
-  --celosia-terracotta: #D47053;
-  --envelope-blush: #F1E8D9;
-  --envelope-beige: #E9DECC;
-  --envelope-beige-deep: #DCCAB0;
-  --envelope-emboss: #B9A581;
-  --envelope-shadow: rgba(93, 72, 39, 0.24);
-  --lace-cream: #FAF6EF;
-  --lace-border: #E6D8C8;
-  --card-bg: #FFFDFC;
+  --bg: #F4EFE6;
+  --ink: #3E2C1B;
+  --ink-muted: #76614A;
+  --strawflower-magenta: #8A6238;
+  --strawflower-rose: #A17648;
+  --statice-lilac: #B38B5D;
+  --celosia-terracotta: #8A6238;
+  --envelope-blush: #EFE7DA;
+  --envelope-beige: #E7DCCB;
+  --envelope-beige-deep: #D9C9B1;
+  --envelope-emboss: #B59B78;
+  --envelope-shadow: rgba(62, 44, 27, 0.22);
+  --lace-cream: #FAF7F2;
+  --lace-border: #E2D5C1;
+  --card-bg: #FCF9F4;
   --dis: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --bod: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -37,9 +37,9 @@ body {
 }
 
 body.has-wallpaper {
-  background-color: #F7F4EE;
+  background-color: #F4EFE6;
   background-image:
-    linear-gradient(rgba(247, 244, 238, 0.58), rgba(247, 244, 238, 0.58)),
+    linear-gradient(rgba(244, 239, 230, 0.65), rgba(244, 239, 230, 0.65)),
     url('images/guilin-wallpaper.jpg');
   background-position: center;
   background-size: cover;
@@ -80,13 +80,13 @@ button, input {
   text-align: center;
   max-width: 520px;
   width: 100%;
-  padding: 48px 36px;
+  padding: 40px 36px;
   border-radius: 20px;
-  background: rgba(250, 246, 238, 0.94);
+  background: rgba(250, 247, 242, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 16px 44px rgba(82, 23, 52, 0.14);
+  border: 1px solid rgba(138, 98, 56, 0.16);
+  box-shadow: 0 16px 44px rgba(62, 44, 27, 0.12);
   transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
 
@@ -100,17 +100,26 @@ button, input {
   font-family: 'Great Vibes', var(--dis);
   font-weight: 400;
   font-size: clamp(48px, 9vw, 64px);
-  line-height: 1.15;
+  line-height: 1;
   letter-spacing: 0.08em;
   color: var(--strawflower-magenta);
-  margin-bottom: 10px;
+  margin: 0 0 2px;
+}
+
+.gate-logo {
+  display: block;
+  width: min(310px, 84%);
+  height: auto;
+  margin: 4px auto 12px;
+  pointer-events: none;
+  user-select: none;
 }
 
 #gate p {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   font-size: 16px;
   color: var(--ink-muted);
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .row {
@@ -125,9 +134,9 @@ button, input {
   min-width: 0;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid rgba(168, 27, 84, 0.25);
+  border: 1px solid rgba(138, 98, 56, 0.35);
   border-radius: 8px;
-  background: #ffffff;
+  background: #FCF9F4;
   color: var(--ink);
   font-size: 24px;
   -webkit-text-security: disc;
@@ -138,7 +147,7 @@ button, input {
 
 #pw:focus {
   border-color: var(--strawflower-magenta);
-  box-shadow: 0 0 0 3px rgba(168, 27, 84, 0.15);
+  box-shadow: 0 0 0 3px rgba(138, 98, 56, 0.16);
 }
 
 .btn {
@@ -147,17 +156,18 @@ button, input {
   border: 0;
   border-radius: 8px;
   background: var(--strawflower-magenta);
-  color: #ffffff;
+  color: #FAF7F2;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 12px;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s;
+  transition: opacity 0.2s, transform 0.1s, background-color 0.2s;
 }
 
 .btn:hover {
-  opacity: 0.92;
+  background: #77532E;
+  opacity: 0.96;
 }
 
 .btn:active {
@@ -175,7 +185,7 @@ button, input {
   margin-top: 10px;
   font-size: 13px;
   font-weight: 500;
-  color: #B91C1C;
+  color: #9A3B26;
 }
 
 .demo-hint {
@@ -215,11 +225,11 @@ button, input {
 .sealed-card {
   padding: 42px 30px;
   border-radius: 20px;
-  background: rgba(250, 246, 238, 0.94);
+  background: rgba(250, 247, 242, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 16px 44px rgba(82, 23, 52, 0.14);
+  border: 1px solid rgba(138, 98, 56, 0.16);
+  box-shadow: 0 16px 44px rgba(62, 44, 27, 0.12);
 }
 
 .sealed-eyebrow {
@@ -308,10 +318,10 @@ button, input {
   width: 80%;
   height: 146px;
   padding: 20px 10px;
-  background: #FFFDF8;
+  background: #FCF9F4;
   border: 1px solid #D8C19A;
-  box-shadow: 0 6px 16px rgba(57, 13, 25, 0.2);
-  color: #9D1E3A;
+  box-shadow: 0 6px 16px rgba(62, 44, 27, 0.18);
+  color: var(--strawflower-magenta);
   text-align: center;
   transform: translateY(160px);
   z-index: 1;
@@ -433,11 +443,11 @@ button, input {
 .story-card {
   padding: 40px 32px;
   border-radius: 20px;
-  background: rgba(250, 246, 238, 0.94);
+  background: rgba(250, 247, 242, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 16px 44px rgba(82, 23, 52, 0.14);
+  border: 1px solid rgba(138, 98, 56, 0.16);
+  box-shadow: 0 16px 44px rgba(62, 44, 27, 0.12);
 }
 
 #story.is-arriving .story-card {
@@ -472,7 +482,7 @@ button, input {
 .story-date-loc {
   font-size: 15px;
   font-weight: 500;
-  color: var(--celosia-terracotta);
+  color: var(--ink-muted);
   margin: 0 0 20px;
 }
 
@@ -484,11 +494,11 @@ button, input {
 }
 
 .photo-card {
-  background: #ffffff;
+  background: #FCF9F4;
   border-radius: 16px;
   padding: 14px;
-  border: 1px solid rgba(168, 27, 84, 0.15);
-  box-shadow: 0 6px 16px rgba(82, 23, 52, 0.08);
+  border: 1px solid rgba(138, 98, 56, 0.2);
+  box-shadow: 0 6px 16px rgba(62, 44, 27, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -498,8 +508,8 @@ button, input {
   width: 100%;
   aspect-ratio: 4/5;
   border-radius: 999px 999px 12px 12px;
-  border: 1px solid rgba(168, 27, 84, 0.25);
-  background: rgba(238, 210, 218, 0.35);
+  border: 1px solid rgba(138, 98, 56, 0.28);
+  background: rgba(235, 224, 206, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -539,7 +549,7 @@ button, input {
 /* Shaking RSVP Envelope Callout */
 .rsvp-callout {
   padding-top: 18px;
-  border-top: 1px solid rgba(168, 27, 84, 0.15);
+  border-top: 1px solid rgba(138, 98, 56, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -567,10 +577,10 @@ button, input {
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
-  background: #ffffff;
+  background: #FCF9F4;
   border-radius: 16px;
-  border: 2px solid rgba(168, 27, 84, 0.35);
-  box-shadow: 0 8px 24px rgba(168, 27, 84, 0.15);
+  border: 2px solid rgba(138, 98, 56, 0.35);
+  box-shadow: 0 8px 24px rgba(138, 98, 56, 0.14);
   cursor: pointer;
   animation: rsvpSubtleWiggle 1.6s ease-in-out infinite;
   transition: transform 0.2s, border-color 0.2s;
@@ -677,14 +687,14 @@ button, input {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(168, 27, 84, 0.3);
+  background: rgba(252, 249, 244, 0.96);
+  border: 1px solid rgba(138, 98, 56, 0.35);
   color: var(--strawflower-magenta);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(82, 23, 52, 0.16);
+  box-shadow: 0 4px 14px rgba(62, 44, 27, 0.14);
   transition: transform 0.2s, background-color 0.2s, color 0.2s;
   z-index: 30;
 }
@@ -692,7 +702,7 @@ button, input {
 .close-btn:hover {
   transform: scale(1.1);
   background-color: var(--strawflower-magenta);
-  color: #ffffff;
+  color: #FAF7F2;
 }
 
 .envelope-container {
@@ -897,12 +907,12 @@ button, input {
   cursor: pointer;
   z-index: 6;
   transition: transform 0.3s ease, filter 0.3s ease;
-  filter: drop-shadow(0 2px 6px rgba(168, 27, 84, 0.3));
+  filter: drop-shadow(0 2px 6px rgba(138, 98, 56, 0.3));
 }
 
 .ribbon-bow:hover {
   transform: translateX(-50%) scale(1.1);
-  filter: drop-shadow(0 3px 10px rgba(168, 27, 84, 0.45));
+  filter: drop-shadow(0 3px 10px rgba(138, 98, 56, 0.45));
 }
 
 .open .ribbon-bow {
@@ -947,7 +957,7 @@ button, input {
   display: flex;
   flex-direction: column;
   text-align: center;
-  border: 1px solid rgba(168, 27, 84, 0.12);
+  border: 1px solid rgba(138, 98, 56, 0.16);
   overflow: hidden;
 }
 
@@ -955,7 +965,7 @@ button, input {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px dashed rgba(168, 27, 84, 0.25);
+  border: 1px dashed rgba(138, 98, 56, 0.28);
   border-radius: 3px;
   pointer-events: none;
 }
@@ -984,9 +994,9 @@ button, input {
 .event-pill {
   margin: 4px 0 10px;
   padding: 5px 8px;
-  background: rgba(238, 210, 218, 0.45);
+  background: rgba(235, 224, 206, 0.5);
   border-radius: 6px;
-  border: 1px solid rgba(168, 27, 84, 0.15);
+  border: 1px solid rgba(138, 98, 56, 0.2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1014,7 +1024,7 @@ button, input {
   width: 100%;
   height: 1px;
   background: var(--strawflower-magenta);
-  opacity: 0.2;
+  opacity: 0.22;
   margin: 2px 0 6px;
 }
 
@@ -1023,7 +1033,7 @@ button, input {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--strawflower-magenta);
   margin-bottom: 4px;
 }
@@ -1105,7 +1115,7 @@ button, input {
   position: absolute;
   inset: 8px;
   border: 1px solid var(--strawflower-magenta);
-  opacity: 0.5;
+  opacity: 0.45;
   pointer-events: none;
 }
 
@@ -1124,11 +1134,11 @@ button, input {
 
 .names {
   font-family: 'Great Vibes', var(--dis);
-  font-size: clamp(25px, calc(var(--W) * 0.08), 30px);
+  font-size: clamp(46px, calc(var(--W) * 0.14), 56px);
   font-weight: 400;
   line-height: 1.12;
   margin: 0;
-  word-spacing: 0.12em;
+  letter-spacing: 0.06em;
   color: var(--strawflower-magenta);
 }
 
@@ -1137,8 +1147,8 @@ button, input {
   width: 100%;
   aspect-ratio: 4/5;
   border-radius: 999px 999px 6px 6px;
-  border: 1px solid rgba(168, 27, 84, 0.3);
-  background: #ffffff;
+  border: 1px solid rgba(138, 98, 56, 0.3);
+  background: #FCF9F4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1149,7 +1159,7 @@ button, input {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
-  box-shadow: 0 2px 8px rgba(82, 23, 52, 0.06);
+  box-shadow: 0 2px 8px rgba(62, 44, 27, 0.06);
 }
 
 .ph svg {
@@ -1182,8 +1192,8 @@ button, input {
   bottom: 8px;
   padding: 3px 7px;
   border-radius: 999px;
-  background: rgba(56, 22, 40, 0.82);
-  color: #ffffff;
+  background: rgba(62, 44, 27, 0.82);
+  color: #FAF7F2;
   font-family: var(--bod);
   font-size: 9px;
   font-weight: 700;
@@ -1230,9 +1240,9 @@ form input[type=text] {
   width: 100%;
   height: 44px;
   padding: 0 10px;
-  border: 1px solid var(--strawflower-rose);
+  border: 1px solid rgba(138, 98, 56, 0.45);
   border-radius: 5px;
-  background: #ffffff;
+  background: #FCF9F4;
   font-size: 14px;
   color: var(--ink);
   outline: none;
@@ -1240,7 +1250,7 @@ form input[type=text] {
 
 form input[type=text]:focus {
   border-color: var(--strawflower-magenta);
-  box-shadow: 0 0 0 2px rgba(168, 27, 84, 0.15);
+  box-shadow: 0 0 0 2px rgba(138, 98, 56, 0.16);
 }
 
 .opts {
@@ -1266,12 +1276,12 @@ form input[type=text]:focus {
 
 .rb.yes {
   background: var(--strawflower-magenta);
-  color: #ffffff;
+  color: #FAF7F2;
   border: 1px solid var(--strawflower-magenta);
 }
 
 .rb.no {
-  background: #ffffff;
+  background: #FCF9F4;
   color: var(--strawflower-magenta);
   border: 1px solid var(--strawflower-magenta);
 }
@@ -1279,7 +1289,7 @@ form input[type=text]:focus {
 .msg {
   min-height: 12px;
   font-size: 10px;
-  color: #B91C1C;
+  color: #9A3B26;
 }
 
 /* Confirmation */
@@ -1319,7 +1329,7 @@ form input[type=text]:focus {
 
 .photo-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(82, 23, 52, 0.14);
+  box-shadow: 0 10px 22px rgba(62, 44, 27, 0.14);
 }
 
 .photo-card:focus-visible,
@@ -1337,7 +1347,7 @@ form input[type=text]:focus {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(56, 22, 40, 0.78);
+  background: rgba(62, 44, 27, 0.78);
   animation: lbFade 0.25s ease;
 }
 
@@ -1369,7 +1379,7 @@ form input[type=text]:focus {
 
 .lightbox .photo-card:hover {
   transform: none;
-  box-shadow: 0 6px 16px rgba(82, 23, 52, 0.08);
+  box-shadow: 0 6px 16px rgba(62, 44, 27, 0.08);
 }
 
 .lightbox .portrait-arch {
@@ -1468,20 +1478,20 @@ form input[type=text]:focus {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid rgba(168, 27, 84, 0.3);
+  background: #FCF9F4;
+  border: 1px solid rgba(138, 98, 56, 0.35);
   color: var(--strawflower-magenta);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(82, 23, 52, 0.25);
+  box-shadow: 0 4px 14px rgba(62, 44, 27, 0.22);
   z-index: 2;
 }
 
 .lightbox-close:hover {
   background: var(--strawflower-magenta);
-  color: #ffffff;
+  color: #FAF7F2;
 }
 
 .back-btn {
@@ -1492,8 +1502,8 @@ form input[type=text]:focus {
   padding: 0 14px 0 10px;
   gap: 6px;
   border-radius: 17px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(168, 27, 84, 0.3);
+  background: rgba(252, 249, 244, 0.96);
+  border: 1px solid rgba(138, 98, 56, 0.35);
   color: var(--strawflower-magenta);
   display: flex;
   align-items: center;
@@ -1501,7 +1511,7 @@ form input[type=text]:focus {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(82, 23, 52, 0.16);
+  box-shadow: 0 4px 14px rgba(62, 44, 27, 0.14);
   transition: transform 0.2s, background-color 0.2s, color 0.2s;
   z-index: 30;
 }
@@ -1509,7 +1519,7 @@ form input[type=text]:focus {
 .back-btn:hover {
   transform: scale(1.05);
   background-color: var(--strawflower-magenta);
-  color: #ffffff;
+  color: #FAF7F2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1619,9 +1629,6 @@ form input[type=text]:focus {
 
 /* =========================================
    LEFT & RIGHT FLAPS: BALANCED PHOTO BOXES
-   Left: 3 separate horizontal boxes (408px total height).
-   Right: 2 separate horizontal boxes (408px total height).
-   Hovering any box expands it smoothly while the others compress.
    ========================================= */
 .ph.couple-portrait,
 .ph.cookie-portrait {
@@ -1654,7 +1661,7 @@ form input[type=text]:focus {
   border-radius: 10px;
   object-fit: cover;
   cursor: zoom-in;
-  box-shadow: 0 2px 8px rgba(82, 23, 52, 0.14);
+  box-shadow: 0 2px 8px rgba(62, 44, 27, 0.14);
   transition: flex-grow 0.4s ease, opacity 0.3s ease, filter 0.3s ease;
 }
 
@@ -1663,7 +1670,7 @@ form input[type=text]:focus {
 .couple-photo-stack img:nth-child(2) { object-position: 50% 96%; }
 .couple-photo-stack img:nth-child(3) { object-position: 50% 50%; }
 
-/* Right flap focal points — keeps Cookie's face + speech bubble centered in each horizontal frame */
+/* Right flap focal points */
 .cookie-photo-stack img:nth-child(1) { object-position: 40% 24%; }
 .cookie-photo-stack img:nth-child(2) { object-position: 37% 28%; }
 
@@ -1756,24 +1763,24 @@ form input[type=text]:focus {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--strawflower-magenta);
-  background: #ffffff;
+  background: #FCF9F4;
   cursor: pointer;
   user-select: none;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .toggle-pill label + input + label {
-  border-left: 1px solid rgba(168, 27, 84, 0.28);
+  border-left: 1px solid rgba(138, 98, 56, 0.3);
 }
 
 .toggle-pill input[value="yes"]:checked + label {
   background: var(--strawflower-magenta);
-  color: #ffffff;
+  color: #FAF7F2;
 }
 
 .toggle-pill input[value="no"]:checked + label {
   background: var(--ink-muted);
-  color: #ffffff;
+  color: #FAF7F2;
 }
 
 .toggle-pill input[type="radio"]:focus-visible + label {
@@ -1799,7 +1806,7 @@ form input[type=text]:focus {
   .guest-row {
     grid-template-columns: 1fr 1fr;
     padding-bottom: 6px;
-    border-bottom: 1px dashed rgba(168, 27, 84, 0.18);
+    border-bottom: 1px dashed rgba(138, 98, 56, 0.22);
   }
   .guest-row:last-child {
     border-bottom: none;
