@@ -80,6 +80,8 @@
         householdData = data;
         $('msg').textContent = '';
         renderGuestRows(data.guests);
+        var inquiryEl = $('inquiry-msg');
+        if (inquiryEl) inquiryEl.value = String(data.inquiry_msg || '').slice(0, 30);
         if (submitBtn) submitBtn.disabled = false;
         return data;
       })
@@ -99,12 +101,14 @@
     container.innerHTML = '';
 
     guests.forEach(function (g, idx) {
+      var displayFirst = g.custom_fname || g.first_name;
+      var displayLast = g.custom_lname || g.last_name;
       var row = document.createElement('div');
       row.className = 'guest-row';
       row.innerHTML =
-        '<input type="text" class="g-first" placeholder="First name" aria-label="Guest ' + (idx + 1) + ' first name" value="' + escapeHtml(g.first_name) + '">' +
-        '<input type="text" class="g-last" placeholder="Last name" aria-label="Guest ' + (idx + 1) + ' last name" value="' + escapeHtml(g.last_name) + '">' +
-        '<div class="toggle-pill" role="radiogroup" aria-label="Response for ' + escapeHtml(g.first_name || ('Guest ' + (idx + 1))) + '">' +
+        '<input type="text" class="g-first" placeholder="First name" aria-label="Guest ' + (idx + 1) + ' first name" value="' + escapeHtml(displayFirst) + '">' +
+        '<input type="text" class="g-last" placeholder="Last name" aria-label="Guest ' + (idx + 1) + ' last name" value="' + escapeHtml(displayLast) + '">' +
+        '<div class="toggle-pill" role="radiogroup" aria-label="Response for ' + escapeHtml(displayFirst || ('Guest ' + (idx + 1))) + '">' +
           '<input type="radio" id="yes-' + idx + '" name="attending-' + idx + '" value="yes">' +
           '<label for="yes-' + idx + '" title="Joyfully accept">Joyfully Accept</label>' +
           '<input type="radio" id="no-' + idx + '" name="attending-' + idx + '" value="no">' +
@@ -143,7 +147,6 @@
     if (invitationIntro) invitationIntro.textContent = 'Save the Date';
     if (invitationNames) invitationNames.textContent = "Suzy & Nelson's Wedding";
   }
-
 
   function play(fromRect) {
     timers.forEach(clearTimeout);
@@ -384,6 +387,9 @@
       });
     }
 
+    var inquiryInput = $('inquiry-msg');
+    var inquiryMsg = inquiryInput ? inquiryInput.value.trim().slice(0, 30) : '';
+
     $('msg').textContent = '';
     var submitBtn = $('submit-rsvp');
     submitBtn.disabled = true;
@@ -392,6 +398,7 @@
     send({
       code: inviteCode,
       label: householdData ? householdData.label : '',
+      inquiry_msg: inquiryMsg,
       responses: responses
     })
       .then(function () {
@@ -431,6 +438,10 @@
     }
     if (householdData && householdData.guests) {
       renderGuestRows(householdData.guests);
+    }
+    var inquiryEl = $('inquiry-msg');
+    if (inquiryEl) {
+      inquiryEl.value = householdData ? String(householdData.inquiry_msg || '').slice(0, 30) : '';
     }
     play();
   }
@@ -509,8 +520,8 @@
     lightbox.classList.add('cookie-gallery-open');
     lbBody.innerHTML =
       '<div class="cookie-lightbox-gallery">' +
-        '<img src="images/cookie_vest_speechbbl.jpeg" alt="Cookie saying: My humans are getting MARRIED!!!">' +
-        '<img src="images/cookie_speechbubble1.jpeg" alt="Cookie saying: My pawrents are getting married! I hope you can attend!~">' +
+        '<img src="images/cookie_fantuan.jpg" alt="Cookie saying: A special message from your local FanTuan delivery cat">' +
+        '<img src="images/cookie_tux.JPG" alt="Cookie saying: My humans are getting MARRIED!!! I hope you can attend ~">' +
       '</div>';
     var gallery = lbBody.querySelector('.cookie-lightbox-gallery');
     if (typeof startIndex === 'number') gallery.className = 'cookie-lightbox-gallery focus-' + startIndex;
