@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suzy &amp; Nelson — Save the Date</title>
-<!-- PHOTO UPDATE: left flap uses images/pic1.JPG, pic2.JPG, pic3.JPG; right flap uses cookie_vest_speechbbl.jpeg, cookie_speechbubble1.jpeg -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -17,13 +16,13 @@
     <h1>S&amp;N</h1>
     <img class="gate-logo" src="images/van_sea_logo_2.png" alt="Vancouver and Seattle skyline">
     <p>Please enter password:</p>
-    
+
     <form id="gf" class="row" autocomplete="off">
       <label for="pw" class="sr-only">Password</label>
       <input id="pw" type="text" placeholder="password" autocomplete="off" autocapitalize="none" spellcheck="false" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" autofocus>
       <button class="btn" type="submit">Enter</button>
     </form>
-    
+
     <div class="err" id="err" role="alert"></div>
     <div class="demo-hint">
       Demo password: <b>88888888</b>
@@ -69,9 +68,7 @@
       <h2 class="story-names">Suzy &amp; Nelson</h2>
       <p class="story-date-loc">Saturday, September 11, 2027 • Burnaby, BC</p>
 
-      <!-- Photos Gallery (Placeholders ready for photos) -->
       <div class="photos-grid">
-        <!-- Suzy & Nelson Photo Card -->
         <div class="photo-card">
           <div class="portrait-arch">
             <svg viewBox="0 0 24 24" class="portrait-icon" fill="currentColor">
@@ -84,7 +81,6 @@
           <p class="photo-caption">Suzy &amp; Nelson</p>
         </div>
 
-        <!-- Cookie the Cat Photo Card -->
         <div class="photo-card">
           <div class="portrait-arch">
             <svg viewBox="0 0 24 24" class="portrait-icon" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -100,10 +96,9 @@
         </div>
       </div>
 
-      <!-- Shaking RSVP Envelope at the bottom -->
       <div class="rsvp-callout">
         <p class="rsvp-prompt">Please click the envelope below to make your decision:</p>
-        
+
         <div class="shaking-envelope" id="shaking-rsvp-btn" role="button" tabindex="0" title="Click here to RSVP">
           <div class="mini-envelope-icon">
             <div class="mini-env-flap"></div>
@@ -120,7 +115,6 @@
 
   <!-- STEP 4: SAVE THE DATE 3D ENVELOPE (WITH TOP RIGHT X BUTTON) -->
   <section id="stage" hidden class="stage-section">
-    <!-- Top-Right Close Button (X) to Return to Photos -->
     <button class="close-btn" id="close-stage-btn" title="Close and return to photos" aria-label="Close">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -128,7 +122,6 @@
       </svg>
     </button>
 
-    <!-- Top-Left Replay Button -->
     <button class="back-btn" id="stage-replay-btn" aria-label="Replay the envelope animation">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 12a9 9 0 1 0 3-6.7"></path>
@@ -139,86 +132,79 @@
 
     <div class="envelope-container">
       <div class="env" id="env">
-        <!-- Envelope Back Body -->
         <div class="back"></div>
 
-        <!-- Inside Gatefold Card -->
-        <!-- Clipping layer: keeps the card behind the pocket edge while it slides out -->
         <div class="card-clip">
-        <div class="card" id="card">
-          
-          <!-- Inside Center Panel (RSVP) -->
-          <div class="inside">
-            <h2>Suzy &amp; Nelson's Wedding</h2>
-            
-            <!-- WEDDING DATE & LOCATION: EXACTLY "Burnaby, BC" (NOT ALL CAPS) -->
-            <div class="event-pill">
-              <span class="event-date">Saturday, September 11, 2027</span>
-              <span class="event-loc">Burnaby, BC</span>
-            </div>
+          <div class="card" id="card">
 
-            <div class="card-divider"></div>
-            
-            <div class="rsvp-title">Will you be joining us?</div>
+            <!-- Inside Center Panel (RSVP) -->
+            <div class="inside">
+              <h2>Suzy &amp; Nelson's Wedding</h2>
 
-            <!-- Household RSVP Form (populated dynamically from ?code=...) -->
-            <form id="rf" novalidate>
-              <div id="guest-loading" class="guest-loading" hidden>Loading your invitation…</div>
-              <div id="guest-rows" class="guest-rows"></div>
-              <div class="inquiry-field">
-                <label for="inquiry-msg">Inquiry:</label>
-                <input id="inquiry-msg" type="text" maxlength="30" placeholder="Questions? (max 30 chars)">
+              <div class="event-pill">
+                <span class="event-date">Saturday, September 11, 2027</span>
+                <span class="event-loc">Burnaby, BC</span>
               </div>
-              <div class="msg" id="msg" role="alert"></div>
-              <div class="opts">
-                <button class="rb yes" id="submit-rsvp" type="submit">SUBMIT</button>
-              </div>
-            </form>
 
-            <div id="thanks" hidden>
-              <h3 id="thanks-head">Thank You</h3>
-              <p id="thanks-text"></p>
-            </div>
-          </div>
+              <div class="card-divider"></div>
 
-          <!-- Left Door Panel -->
-          <div class="door l">
-            <div class="face f">
-              <div class="cov">
-                <div class="names">S&amp;N</div>
+              <div class="rsvp-title">Will you be joining us?</div>
+
+              <form id="rf" novalidate>
+                <div id="guest-loading" class="guest-loading" hidden>Loading your invitation…</div>
+                <div id="guest-rows" class="guest-rows"></div>
+                <div class="inquiry-field">
+                  <label for="inquiry-msg">Inquiry:</label>
+                  <input id="inquiry-msg" type="text" maxlength="30" placeholder="Questions? (max 30 chars)">
+                </div>
+                <div class="msg" id="msg" role="alert"></div>
+                <div class="opts">
+                  <button class="rb yes" id="submit-rsvp" type="submit">SUBMIT</button>
+                </div>
+              </form>
+
+              <div id="thanks" hidden>
+                <h3 id="thanks-head">Thank You</h3>
+                <p id="thanks-text"></p>
               </div>
             </div>
-            <!-- Suzy & Nelson interior portrait -->
-            <div class="face b">
-              <div class="ph couple-portrait" role="button" tabindex="0" aria-label="View three photos of Suzy and Nelson">
-                <div class="couple-photo-stack" aria-hidden="true">
-                  <img src="images/pic1.JPG" alt="">
-                  <img src="images/pic2.JPG" alt="">
-                  <img src="images/pic3.JPG" alt="">
+
+            <!-- Left Door Panel -->
+            <div class="door l">
+              <div class="face f">
+                <div class="cov">
+                  <div class="names">S&amp;N</div>
+                </div>
+              </div>
+              <div class="face b">
+                <div class="ph couple-portrait" role="button" tabindex="0" aria-label="View three photos of Suzy and Nelson">
+                  <div class="couple-photo-stack" aria-hidden="true">
+                    <img src="images/pic1.JPG" alt="">
+                    <img src="images/pic2.JPG" alt="">
+                    <img src="images/pic3.JPG" alt="">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Right Door Panel -->
-          <div class="door r">
-            <div class="face f">
-              <div class="cov">
-                <div class="names">S&amp;N</div>
+            <!-- Right Door Panel -->
+            <div class="door r">
+              <div class="face f">
+                <div class="cov">
+                  <div class="names">S&amp;N</div>
+                </div>
               </div>
-            </div>
-            <!-- Cookie the Cat interior portraits (two stacked horizontal boxes) -->
-            <div class="face b">
-              <div class="ph cookie-portrait" role="button" tabindex="0" aria-label="View two photos of Cookie">
-                <div class="cookie-photo-stack" aria-hidden="true">
-                  <img src="images/cookie_fantuan.jpg" alt="Cookie saying: My humans are getting MARRIED!!!">
-                  <img src="images/cookie_tux.jpg" alt="Cookie saying: My pawrents are getting married! I hope you can attend!~">
+              <div class="face b">
+                <div class="ph cookie-portrait" role="button" tabindex="0" aria-label="View two photos of Cookie">
+                  <div class="cookie-photo-stack" aria-hidden="true">
+                    <img src="images/cookie_fantuan.jpg" alt="Cookie saying: A special message from your local FanTuan delivery cat">
+                    <img src="images/cookie_tux.jpg" alt="Cookie saying: My humans are getting MARRIED!!! I hope you can attend ~">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-        </div>
+          </div>
         </div>
 
         <!-- Front Pocket -->
@@ -246,6 +232,7 @@
   </div>
 </div>
 
+<button id="sound-toggle" type="button" aria-label="Play background music" aria-pressed="false" title="Toggle music">🔇</button>
 <script src="script.js"></script>
 </body>
 </html>

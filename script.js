@@ -629,4 +629,55 @@
   tickCountdown();
   setInterval(tickCountdown, 1000);
 
+  var bgAudio = new Audio('audio/i-guess-im-in-love.mp3');
+  bgAudio.preload = 'none';
+  bgAudio.loop = true;
+  bgAudio.volume = 0.4;
+
+  var soundBtn = $('sound-toggle');
+
+  function syncSoundButtonPosition() {
+    var isStageVisible = stage && !stage.hidden;
+    pageBody.classList.toggle('sound-on-stage', Boolean(isStageVisible));
+    pageBody.classList.toggle('sound-on-sealed', !isStageVisible);
+  }
+
+  syncSoundButtonPosition();
+  if (stage) {
+    new MutationObserver(syncSoundButtonPosition).observe(stage, {
+      attributes: true,
+      attributeFilter: ['hidden']
+    });
+  }
+  if (sealed) {
+    new MutationObserver(syncSoundButtonPosition).observe(sealed, {
+      attributes: true,
+      attributeFilter: ['hidden']
+    });
+  }
+
+  bgAudio.addEventListener('error', function () {
+    console.warn('Audio failed to load. Check path:', bgAudio.currentSrc || bgAudio.src);
+    if (soundBtn) soundBtn.title = 'Audio file not found (check path/filename)';
+  });
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () {
+      if (bgAudio.paused) {
+        bgAudio.play().then(function () {
+          soundBtn.textContent = '🔊';
+          soundBtn.setAttribute('aria-pressed', 'true');
+          soundBtn.setAttribute('aria-label', 'Mute background music');
+        }).catch(function (err) {
+          console.warn('Playback blocked or failed:', err);
+          soundBtn.textContent = '⚠️';
+        });
+      } else {
+        bgAudio.pause();
+        soundBtn.textContent = '🔇';
+        soundBtn.setAttribute('aria-pressed', 'false');
+        soundBtn.setAttribute('aria-label', 'Play background music');
+      }
+    });
+  }
 })();
