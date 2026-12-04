@@ -120,6 +120,15 @@
 
   loadHousehold();
 
+  // Keep #pw as a non-credential text input so password managers/Chrome do not pop up autofill
+  var pwInput = $('pw');
+  if (pwInput) {
+    pwInput.setAttribute('type', 'text');
+    pwInput.setAttribute('name', 'invite-passcode');
+    pwInput.setAttribute('autocomplete', 'off');
+    pwInput.setAttribute('data-form-type', 'other');
+  }
+
   function typeText(element, text, delay, done) {
     if (!element) return;
     element.textContent = '';
@@ -637,9 +646,22 @@
   var soundBtn = $('sound-toggle');
 
   function syncSoundButtonPosition() {
+    if (!soundBtn) return;
     var isStageVisible = stage && !stage.hidden;
+    var isSealedVisible = sealed && !sealed.hidden;
+    var sealedCard = sealed ? sealed.querySelector('.sealed-card') : null;
+
     pageBody.classList.toggle('sound-on-stage', Boolean(isStageVisible));
-    pageBody.classList.toggle('sound-on-sealed', !isStageVisible);
+    pageBody.classList.toggle('sound-on-sealed', Boolean(!isStageVisible && isSealedVisible));
+    pageBody.classList.toggle('sound-on-gate', Boolean(!isStageVisible && !isSealedVisible));
+
+    if (isStageVisible && stage && soundBtn.parentElement !== stage) {
+      stage.appendChild(soundBtn);
+    } else if (!isStageVisible && isSealedVisible && sealedCard && soundBtn.parentElement !== sealedCard) {
+      sealedCard.appendChild(soundBtn);
+    } else if (!isStageVisible && !isSealedVisible && gate && soundBtn.parentElement !== gate) {
+      gate.appendChild(soundBtn);
+    }
   }
 
   syncSoundButtonPosition();
@@ -651,6 +673,12 @@
   }
   if (sealed) {
     new MutationObserver(syncSoundButtonPosition).observe(sealed, {
+      attributes: true,
+      attributeFilter: ['hidden']
+    });
+  }
+  if (gate) {
+    new MutationObserver(syncSoundButtonPosition).observe(gate, {
       attributes: true,
       attributeFilter: ['hidden']
     });

@@ -77,6 +77,7 @@ button, input {
    ========================================= */
 
 #gate {
+  position: relative;
   text-align: center;
   max-width: 520px;
   width: 100%;
@@ -223,6 +224,7 @@ button, input {
 }
 
 .sealed-card {
+  position: relative;
   padding: 42px 30px;
   border-radius: 20px;
   background: rgba(250, 247, 242, 0.96);
@@ -1846,16 +1848,16 @@ form input[type=text]:focus {
 }
 
 #sound-toggle {
-  position: fixed;
+  position: absolute;
   z-index: 950;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(114, 79, 44, 0.35);
-  background: rgba(244, 239, 233, 0.9);
+  background: rgba(244, 239, 233, 0.94);
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 12px rgba(62, 43, 24, 0.14);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
@@ -1869,28 +1871,36 @@ form input[type=text]:focus {
   background: #FCF9F4;
 }
 
+/* Password card & Save the Date card: top-right corner of the card */
+body.sound-on-gate #sound-toggle,
 body.sound-on-sealed #sound-toggle {
-  top: clamp(24px, 5vh, 56px);
-  right: clamp(24px, 18vw, 220px);
+  top: 14px;
+  right: 14px;
   left: auto;
 }
 
+/* Opened card stage: right beside Replay button */
 body.sound-on-stage #sound-toggle {
-  top: clamp(28px, 6vh, 64px);
-  left: clamp(220px, 34vw, 430px);
+  top: var(--stage-card-top);
+  left: calc(50% - (var(--stage-card-width) / 2) + 96px);
   right: auto;
+  width: 34px;
+  height: 34px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
+  body.sound-on-gate #sound-toggle,
   body.sound-on-sealed #sound-toggle {
-    top: 18px;
-    right: 18px;
-    left: auto;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
   }
 
   body.sound-on-stage #sound-toggle {
-    top: 14px;
-    left: 14px;
-    right: auto;
+    top: var(--stage-card-top);
+    left: calc(50% - (var(--stage-card-width) / 2) + 90px);
+    width: 34px;
+    height: 34px;
   }
 }
