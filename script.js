@@ -521,7 +521,7 @@
     lbBody.innerHTML =
       '<div class="cookie-lightbox-gallery">' +
         '<img src="images/cookie_fantuan.jpg" alt="Cookie saying: A special message from your local FanTuan delivery cat">' +
-        '<img src="images/cookie_tux.JPG" alt="Cookie saying: My humans are getting MARRIED!!! I hope you can attend ~">' +
+        '<img src="images/cookie_tux.jpg" alt="Cookie saying: My humans are getting MARRIED!!! I hope you can attend ~">' +
       '</div>';
     var gallery = lbBody.querySelector('.cookie-lightbox-gallery');
     if (typeof startIndex === 'number') gallery.className = 'cookie-lightbox-gallery focus-' + startIndex;
