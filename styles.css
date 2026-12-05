@@ -1896,11 +1896,159 @@ body.sound-on-stage #sound-toggle {
     width: 34px;
     height: 34px;
   }
+}
+
+/* =========================================
+   MOBILE OPTION #1: TOP & BOTTOM PHOTO STRIPS
+   ========================================= */
+@media (max-width: 640px) {
+  .stage-section {
+    --stage-card-width: min(390px, 94vw);
+    --stage-card-top: 12px;
+  }
+
+  #stage:not([hidden]) {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 54px 10px 28px;
+  }
+
+  #stage:not([hidden]) .envelope-container {
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  /* Keep Replay, Sound, and Close buttons aligned along the top on mobile */
+  .back-btn {
+    top: 12px;
+    left: 12px;
+  }
 
   body.sound-on-stage #sound-toggle {
-    top: var(--stage-card-top);
-    left: calc(50% - (var(--stage-card-width) / 2) + 90px);
+    top: 12px;
+    left: 102px;
+    right: auto;
     width: 34px;
     height: 34px;
+  }
+
+  .close-btn {
+    top: 12px;
+    right: 12px;
+  }
+
+  /* Once unfolded, flow vertically so nothing gets clipped or crushes the form */
+  .env.unfold .card,
+  .env.done .card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(390px, 94vw);
+    height: auto;
+    transform: none !important;
+    perspective: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .env.unfold .card-clip,
+  .env.done .card-clip {
+    position: static;
+    clip-path: none !important;
+    overflow: visible;
+  }
+
+  .env.unfold .door,
+  .env.done .door {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none !important;
+  }
+
+  .env.unfold .door .face.f,
+  .env.done .door .face.f {
+    display: none;
+  }
+
+  .env.unfold .door .face.b,
+  .env.done .door .face.b {
+    position: static;
+    transform: none !important;
+    backface-visibility: visible;
+    padding: 0;
+    gap: 0;
+  }
+
+  /* Order: 1) Couple top strip, 2) RSVP inside card, 3) Cookie bottom strip */
+  .env.unfold .door.l,
+  .env.done .door.l {
+    order: 1;
+  }
+
+  .env.unfold .inside,
+  .env.done .inside {
+    position: static;
+    order: 2;
+    overflow: visible;
+    padding: 14px 12px;
+  }
+
+  .env.unfold .door.r,
+  .env.done .door.r {
+    order: 3;
+  }
+
+  /* 3 couple thumbnails side-by-side at top */
+  .env.unfold .ph.couple-portrait,
+  .env.done .ph.couple-portrait {
+    height: 78px;
+    border-radius: 10px;
+  }
+
+  .env.unfold .couple-photo-stack,
+  .env.done .couple-photo-stack {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  /* 2 Cookie thumbnails side-by-side below SUBMIT */
+  .env.unfold .ph.cookie-portrait,
+  .env.done .ph.cookie-portrait {
+    height: 92px;
+    border-radius: 10px;
+  }
+
+  .env.unfold .cookie-photo-stack,
+  .env.done .cookie-photo-stack {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .env.unfold .couple-photo-stack img,
+  .env.done .couple-photo-stack img,
+  .env.unfold .cookie-photo-stack img,
+  .env.done .cookie-photo-stack img {
+    flex: 1 1 0;
+    width: 0;
+    height: 100%;
+  }
+
+  .env.unfold .inside h2,
+  .env.done .inside h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+
+  .env.unfold .event-pill,
+  .env.done .event-pill {
+    margin: 2px 0 6px;
+    padding: 4px 6px;
+  }
+
+  .env.unfold .opts,
+  .env.done .opts {
+    margin-top: 8px;
   }
 }

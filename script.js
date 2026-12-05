@@ -594,6 +594,20 @@
     });
   }
 
+  document.querySelectorAll('.couple-photo-stack img').forEach(function (img, idx) {
+    img.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openCoupleLightbox(idx);
+    });
+  });
+
+  document.querySelectorAll('.cookie-photo-stack img').forEach(function (img, idx) {
+    img.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openCookieLightbox(idx);
+    });
+  });
+
   var coupleStack = document.querySelector('.couple-photo-stack');
   if (coupleStack) {
     coupleStack.querySelectorAll('img').forEach(function (image, index) {
