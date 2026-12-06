@@ -1918,23 +1918,24 @@ body.sound-on-stage #sound-toggle {
     align-items: flex-start;
   }
 
-  /* Keep Replay, Sound, and Close buttons aligned along the top on mobile */
+  /* Shift Replay & Sound slightly more right toward the first photo */
   .back-btn {
     top: 12px;
-    left: 12px;
+    left: calc(50% - (var(--stage-card-width) / 2) + 18px);
   }
 
   body.sound-on-stage #sound-toggle {
     top: 12px;
-    left: 102px;
+    left: calc(50% - (var(--stage-card-width) / 2) + 114px);
     right: auto;
     width: 34px;
     height: 34px;
   }
 
+  /* Shift X button slightly more right to align with the top-right card edge */
   .close-btn {
     top: 12px;
-    right: 12px;
+    right: calc(50% - (var(--stage-card-width) / 2) - 40px);
   }
 
   /* Once unfolded, flow vertically with generous Y-axis length */
