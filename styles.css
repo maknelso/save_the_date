@@ -1638,7 +1638,7 @@ form input[type=text]:focus {
   padding: 0;
   gap: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
@@ -1658,7 +1658,7 @@ form input[type=text]:focus {
   min-height: 0;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 0;
   object-fit: cover;
   cursor: zoom-in;
   box-shadow: 0 2px 8px rgba(62, 44, 27, 0.14);
