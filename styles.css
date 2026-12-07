@@ -2006,7 +2006,7 @@ body.sound-on-stage #sound-toggle {
   /* 3 couple thumbnails side-by-side at top (taller & flat edges) */
   .env.unfold .ph.couple-portrait,
   .env.done .ph.couple-portrait {
-    height: 126px;
+    height: 156px;
     border-radius: 0;
   }
 
@@ -2019,7 +2019,7 @@ body.sound-on-stage #sound-toggle {
   /* 2 Cookie thumbnails side-by-side below SUBMIT (taller & flat edges) */
   .env.unfold .ph.cookie-portrait,
   .env.done .ph.cookie-portrait {
-    height: 150px;
+    height: 185px;
     border-radius: 0;
   }
 
