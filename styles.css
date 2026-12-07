@@ -1921,12 +1921,12 @@ body.sound-on-stage #sound-toggle {
   /* Shift Replay & Sound slightly more right toward the first photo */
   .back-btn {
     top: 12px;
-    left: calc(50% - (var(--stage-card-width) / 2) + 18px);
+    left: calc(50% - (var(--stage-card-width) / 2) + 32px);
   }
 
   body.sound-on-stage #sound-toggle {
     top: 12px;
-    left: calc(50% - (var(--stage-card-width) / 2) + 114px);
+    left: calc(50% - (var(--stage-card-width) / 2) + 125px);
     right: auto;
     width: 34px;
     height: 34px;
@@ -1935,7 +1935,7 @@ body.sound-on-stage #sound-toggle {
   /* Shift X button slightly more right to align with the top-right card edge */
   .close-btn {
     top: 12px;
-    right: calc(50% - (var(--stage-card-width) / 2) - 30px);
+    right: calc(50% - (var(--stage-card-width) / 2) - 27px);
   }
 
   /* Once unfolded, flow vertically with generous Y-axis length */
