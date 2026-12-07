@@ -1935,7 +1935,7 @@ body.sound-on-stage #sound-toggle {
   /* Shift X button slightly more right to align with the top-right card edge */
   .close-btn {
     top: 12px;
-    right: calc(50% - (var(--stage-card-width) / 2) - 20px);
+    right: calc(50% - (var(--stage-card-width) / 2) - 18px);
   }
 
   /* Once unfolded, flow vertically with generous Y-axis length */
@@ -2019,7 +2019,7 @@ body.sound-on-stage #sound-toggle {
   /* 2 Cookie thumbnails side-by-side below SUBMIT (taller & flat edges) */
   .env.unfold .ph.cookie-portrait,
   .env.done .ph.cookie-portrait {
-    height: 220px;
+    height: 225px;
     border-radius: 0;
   }
 
