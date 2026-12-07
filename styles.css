@@ -2006,7 +2006,7 @@ body.sound-on-stage #sound-toggle {
   /* 3 couple thumbnails side-by-side at top (taller & flat edges) */
   .env.unfold .ph.couple-portrait,
   .env.done .ph.couple-portrait {
-    height: 156px;
+    height: 160px;
     border-radius: 0;
   }
 
